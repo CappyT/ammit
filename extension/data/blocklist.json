@@ -1,20 +1,13 @@
 {
  "version": 3,
- "updated": "2026-07-23",
+ "updated": "2026-08-26",
  "stats": {
-  "total": 8466,
-  "confirmed": 8466,
-  "withChannelId": 7648,
-  "withSpotifyId": 7530
+  "total": 8555,
+  "confirmed": 8555,
+  "withChannelId": 7735,
+  "withSpotifyId": 7570
  },
  "artists": [
-  {
-   "name": null,
-   "channelId": "UCRCIhtytR5ID-imwSIvHAOQ",
-   "spotifyId": null,
-   "confidence": "confirmed",
-   "source": "cevval"
-  },
   {
    "name": null,
    "channelId": "UCIE9zgCYFKd-GLQX5jwhceA",
@@ -4021,15 +4014,15 @@
   },
   {
    "name": null,
-   "channelId": null,
-   "spotifyId": "0AlzveNOfY490idy9Q7npW",
+   "channelId": "UCRCIhtytR5ID-imwSIvHAOQ",
+   "spotifyId": null,
    "confidence": "confirmed",
-   "source": "eye-wave"
+   "source": "cevval"
   },
   {
    "name": null,
    "channelId": null,
-   "spotifyId": "0LyfQWJT6nXafLPZqxe9Of",
+   "spotifyId": "0AlzveNOfY490idy9Q7npW",
    "confidence": "confirmed",
    "source": "eye-wave"
   },
@@ -4044,13 +4037,6 @@
    "name": null,
    "channelId": null,
    "spotifyId": "0foU256zsSArj0whJtBlaH",
-   "confidence": "confirmed",
-   "source": "eye-wave"
-  },
-  {
-   "name": null,
-   "channelId": null,
-   "spotifyId": "0x3sTIYnP56TnL6bbyMU2i",
    "confidence": "confirmed",
    "source": "eye-wave"
   },
@@ -4233,6 +4219,13 @@
    "name": null,
    "channelId": null,
    "spotifyId": "4uEyDMg3kQWwhOj6mKsSvC",
+   "confidence": "confirmed",
+   "source": "eye-wave"
+  },
+  {
+   "name": null,
+   "channelId": null,
+   "spotifyId": "50RUf1RpEi0AIH3KQ6yvpE",
    "confidence": "confirmed",
    "source": "eye-wave"
   },
@@ -4927,7 +4920,7 @@
    "channelId": "UCCZRF_0plGt823H-D9njG7Q",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "A.R.V.D",
@@ -5166,6 +5159,13 @@
    "spotifyId": "5rV3JhmaVTK0NqZQLP5Ps3",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "ACOUSTIC ANATOLIA",
+   "channelId": "UCjlsPr8aLLhutUf2AjGkSpw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Acoustic Bible",
@@ -5465,6 +5465,13 @@
    "name": "AFRYM",
    "channelId": "UCuL4chH_OUAwUKrZWK1Et5w",
    "spotifyId": "6Xx4BzHPyFj79O1keLAA07",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Afrynthe",
+   "channelId": "UCaoOVVDLv8zrH-U9PkMbasQ",
+   "spotifyId": "4y5KAXioe84gcAZsNOmjwM",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -5844,7 +5851,7 @@
    "channelId": "UCKZqGdFKlVW165duLkpvsCQ",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "AI music専門チャンネル aitchy",
@@ -5907,7 +5914,7 @@
    "channelId": "UCYLiWmLmmgBR_fLR9xfvdJw",
    "spotifyId": "2QVrUVWH1HoNRoTm7VgQTK",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "AI Retro Radio Hits",
@@ -6467,7 +6474,7 @@
    "channelId": "UCV6DQ05ibCKDGf5HOM-YRcg",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "AI煥樂 [AI Wun Music]",
@@ -6522,6 +6529,20 @@
    "name": "Akin kaplan",
    "channelId": "UCAMCbX9YdBwg-MLAwkL2W7Q",
    "spotifyId": "57HV7YYkKKD36SfeZfqKVE",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Akorhane Studio",
+   "channelId": "UCEuezRMYcUP3k8vxlTrjOiQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
+   "name": "AkramUg",
+   "channelId": "UCRBg5MhsnsxO7o2f64UJGxA",
+   "spotifyId": "5Dnii58Av9xdvERX11NSQP",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -6601,6 +6622,13 @@
    "spotifyId": "3b4epb94BqwtfRvKLgHI4B",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "AlaTurkaWorld",
+   "channelId": "UCCzFjbz5ldL3miq3qckmh3Q",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Albert Klee",
@@ -7149,6 +7177,13 @@
    "source": "soul-over-ai"
   },
   {
+   "name": "Alya Music Lab",
+   "channelId": "UCaSOGOe5a20HZTib05kq48g",
+   "spotifyId": "3ouTf9FMVa6AEGjkhXlujj",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "ALYRA",
    "channelId": "UCDjFqv6_WUY4dMbLpPlfM4A",
    "spotifyId": "0LRmAXP0nT0cEDWCE7MfVY",
@@ -7196,6 +7231,13 @@
    "spotifyId": "0mfMxjfwqyOtLR90dwxCfH",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Amara Zion",
+   "channelId": "UCef1AKchfiReN9rJvRZn92g",
+   "spotifyId": "0H1vIg3Z7D0cdrTNu6hkBv",
+   "confidence": "confirmed",
+   "source": "cennoxx"
   },
   {
    "name": "Amari Luxe",
@@ -7303,6 +7345,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Ambiento",
+   "channelId": "UCoDRglGBrhIugWtcr7TTbxw",
+   "spotifyId": "3Ame3tO0GW6gLWKFwyPCkU",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Ambitiøs",
    "channelId": null,
    "spotifyId": "0oD2FQkf9jXhv81j3TxZG4",
@@ -7327,6 +7376,13 @@
    "name": "AmenoTikai",
    "channelId": "UCiUspE-OTHCVXYQGr6Fx7Fw",
    "spotifyId": "3hfbCxro3H6thyzmyTdGJy",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "American West",
+   "channelId": "UCB1XsRymR7HVay7K374-RFQ",
+   "spotifyId": "4iQNlKvAa1GmrD0Nb8zJv9",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -7499,11 +7555,25 @@
    "source": "cennoxx"
   },
   {
+   "name": "ANADOLU AI SOUND",
+   "channelId": "UCxawsPhiqzQhDkICImFfU8Q",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Anadolu Arabesk Psychedelic",
    "channelId": "UC_JbT9pozrIkPM7ZXwHaBNQ",
    "spotifyId": "2eA5lY6AWqLXKXgQi9AZDH",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Anadolu Ezgileri",
+   "channelId": "UCdz5HjdVh7EM5jG3cbjFzHw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Anadolu Manifestosu",
@@ -7518,6 +7588,13 @@
    "spotifyId": "7ejBhnqzytru13umZRZQ9A",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Anadolu Retrotones",
+   "channelId": "UCmA87gW3n3izdwVL3TcVVyw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Anadolu Rock",
@@ -7653,6 +7730,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Anatolia Live",
+   "channelId": "UCriO0taTW-g2UbpIp8ygV6g",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Anatolia Rock House",
    "channelId": "UCBhXMQ7oe_t1Y7j2ayBpW8w",
    "spotifyId": "0VoMyaINvUMTJOrSMQt4WC",
@@ -7717,10 +7801,10 @@
   },
   {
    "name": "Anatolian Deep Groove",
-   "channelId": "UCEn-V-tKkKIqolTZrLM0Gyw",
+   "channelId": "UCf8MTtcArxwtcqpYdU1anzA",
    "spotifyId": "5kdw8WGTRhLt8BmHUCkhqr",
    "confidence": "confirmed",
-   "source": "cennoxx"
+   "source": "cevval,cennoxx"
   },
   {
    "name": "Anatolian Dervish",
@@ -7731,10 +7815,10 @@
   },
   {
    "name": "Anatolian Echoes",
-   "channelId": "UCAtUXZR3TT57w8jPTVwM3QA",
+   "channelId": "UCYZHP2uV4P6jMDPdwAi7k8Q",
    "spotifyId": "2cVCxQoutD8lJRFz7Nn1me",
    "confidence": "confirmed",
-   "source": "cennoxx"
+   "source": "cevval,cennoxx"
   },
   {
    "name": "Anatolian FM",
@@ -7772,11 +7856,32 @@
    "source": "cennoxx"
   },
   {
+   "name": "Anatolian Patch",
+   "channelId": "UC5Glmqpck7HAK8FY8UauXcg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
+   "name": "Anatolian Psych Prod",
+   "channelId": "UCRHTiYsOAaih_vW24tbAQYw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Anatolian Psych Rock Lab",
    "channelId": "UConD2l318DP0zbChbeec09Q",
    "spotifyId": "2BB5zdnk16mjBs0BbIcb6r",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Anatolian Psychedelic Groove",
+   "channelId": "UCwfE-0uemSS_z2knARgOwCw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Anatolian Psychedelic Rock",
@@ -8409,13 +8514,6 @@
    "source": "soul-over-ai"
   },
   {
-   "name": "Antoine Noiret",
-   "channelId": "UCCZTA56HiQL3Y4NFGuBDK9g",
-   "spotifyId": "3Qic7Gewe1IAvtwPDYn3eU",
-   "confidence": "confirmed",
-   "source": "cennoxx"
-  },
-  {
    "name": "Anton Matina",
    "channelId": "UCuQtWG_muxjNfwhU1D1Ze_A",
    "spotifyId": "76VQKr4J9HvYVAPNw7IYT9",
@@ -8738,6 +8836,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Arm The Children",
+   "channelId": "UCALuwWy79aNlwb81ZdPzJ8g",
+   "spotifyId": "5Q4fz130QL1QK4z32RJIfz",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Armand Amos",
    "channelId": "UC_ttQWtRSlBX-w5oLJoQQ-Q",
    "spotifyId": "5yYzB8tyvdWsXggMuVBQHO",
@@ -8864,6 +8969,13 @@
    "source": "surasshu"
   },
   {
+   "name": "ARTHER",
+   "channelId": "UCQ2X-kg-NwegGsVVqLDxE3g",
+   "spotifyId": "7HSmUH3bQZoEQOctZDaeFe",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Arthur is ADJ",
    "channelId": "UChLwO3nUL9uJiVo8fy3rqPw",
    "spotifyId": null,
@@ -8976,6 +9088,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Arya Arıkan",
+   "channelId": "UC5kSdqAOMlqUrgJwCoeBYeg",
+   "spotifyId": "0ZBZ977HuDqDh5693yGtbj",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Arya Music Lab",
    "channelId": "UCKRGQKAblJqooKT74KKDiaA",
    "spotifyId": "7LUNVinF0yDzojDNjHq0yA",
@@ -8988,6 +9107,13 @@
    "spotifyId": "0YrD4UX6sRT3JRR52JVF6c",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Aryam",
+   "channelId": "UCrBPZiQ137BWIoa0Krzx_7w",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Arystina",
@@ -9042,6 +9168,13 @@
    "name": "Aseity",
    "channelId": "UCfcvxb2V9QAFQRVKSTdwMEg",
    "spotifyId": "1nD6oOomAcnaY8kJXtH2W8",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Asel Can",
+   "channelId": "UC7u8MT-vFpae66qcrEz2zDQ",
+   "spotifyId": "38L4QsEoHy85T45GQAk6E7",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -9140,6 +9273,13 @@
    "name": "Ashen Nightlife",
    "channelId": "UCntyJFQIU3pJiuM7ZlhVXJw",
    "spotifyId": "0O1AfBsFwBtIw0XAUZskyF",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Asher West",
+   "channelId": "UCJLvCRH6cu8hfPVj5bf3LbA",
+   "spotifyId": "1dr3bbvSppEicsMQm6b2Uo",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -9560,6 +9700,13 @@
    "name": "Aurora fjällström",
    "channelId": "UCNqkfWi70mUCQ946XelayAw",
    "spotifyId": "4p7UqvcJx0ajpOAOa3XWHX",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Aurora Hills",
+   "channelId": "UCrTezoBcfxNNv4teY3fU7pg",
+   "spotifyId": "1eGhIml3KpOgwY2kVUol8E",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -10506,7 +10653,7 @@
    "channelId": "UCX8jG6_HsBQBFR26B8s18Mw",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Beats By Swe",
@@ -11654,7 +11801,7 @@
    "channelId": "UC7DEaSXp6nizBLn8-qNUpJg",
    "spotifyId": "53IMcDfz2qBAPpKR20qQwO",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Box6",
@@ -12273,6 +12420,13 @@
    "source": "surasshu,cevval"
   },
   {
+   "name": "C Duncan",
+   "channelId": null,
+   "spotifyId": "0x3sTIYnP56TnL6bbyMU2i",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "C-RINA",
    "channelId": "UC2BW3FeLYJ2xksEpsTH0vfA",
    "spotifyId": "6YfYw7RWBoLWVaqaXZBLZ0",
@@ -12763,6 +12917,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Casey Juice",
+   "channelId": "UCoHBcvMIV6fLHIFsTzK9YKw",
+   "spotifyId": "76AcA7O4p2Sjr27FO6jUmz",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Cash Walker",
    "channelId": "UC08ItVp8wGHMlyBioVqyaVA",
    "spotifyId": "5Jxw8Z7AvpJsIcfOct931q",
@@ -12907,7 +13068,7 @@
    "channelId": "UCz7jf8bM5zvtnK4b5NeNtxg",
    "spotifyId": "2u1hdscMiPRTMIzSn4Nj57",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Celestia Principal R.",
@@ -13104,6 +13265,13 @@
    "spotifyId": "1eBdz0heGm09dtvXbo5CEt",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "CharFutur",
+   "channelId": "UCMR490W-z-38roywHkuLvsw",
+   "spotifyId": "3wm0k61xlW3VBAZzYDWQo1",
+   "confidence": "confirmed",
+   "source": "cennoxx"
   },
   {
    "name": "Charis Studio",
@@ -14492,6 +14660,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Cover Of Anatolian",
+   "channelId": "UC1oztKkGXBuPwD4sQ9w1S5w",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Cover Series",
    "channelId": "UC3lRTbV898bGTkkMg2kBeBA",
    "spotifyId": "0s0Mhb8edq82RTk4BaweI1",
@@ -15021,7 +15196,7 @@
    "channelId": "UC0NW4P3ChLTzm9zWMTdb8zg",
    "spotifyId": "2IsYRsRph19PDCAZFc2lMy",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Cyberfunk Station",
@@ -15272,6 +15447,13 @@
    "name": "Damita Jo",
    "channelId": "UCRricXhO8cTZ6vCmatB9AEg",
    "spotifyId": "2klx8Ky0H3zpswmxeYoLq7",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "damon knox",
+   "channelId": null,
+   "spotifyId": "25ZHxjqzr0dd8oWxq0dg2x",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -15780,6 +15962,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "David suntory",
+   "channelId": "UCwup5mKJkyjkwXAH9HIT8Xg",
+   "spotifyId": "2dhbTZV1W7u3S2LuXkdX8G",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "David Sven",
    "channelId": "UC77h58MpEmHOKGVhPsZm9ew",
    "spotifyId": "3ar8IMCqAMrVPQoN6cBwok",
@@ -16247,6 +16436,13 @@
    "spotifyId": "5f9b7nQMbsiR67hirIqbCv",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Derdo",
+   "channelId": "UCj6PZyEoqB_MpxOlPw_uLFA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Derek Mercer Lyrics",
@@ -18104,6 +18300,13 @@
    "source": "soul-over-ai"
   },
   {
+   "name": "DP Dark Poet",
+   "channelId": "UCru0OMeEpFHdSfohEtHoDTg",
+   "spotifyId": "3L0KhRwt1M01YfBKYL3TSs",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "DPT",
    "channelId": "UCdtpcZeNTs8R2NEb97oRJhA",
    "spotifyId": "7gu8G0Z59JAoI9ecujiyHe",
@@ -18353,7 +18556,7 @@
    "channelId": "UCbDSXPHMV1pA1WcoKIAD8PQ",
    "spotifyId": "37RNWd6GBNm0MiEKb4wDnp",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "DropGhost",
@@ -19025,7 +19228,7 @@
    "channelId": "UCmhVbtc2-tUvovq7rlDaAKw",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "EDM GOD",
@@ -19945,6 +20148,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Emkha",
+   "channelId": "UCUrwM2HuGvDpfSQl31f8SNQ",
+   "spotifyId": "1YQfcdbYxO9GoaYtt5J0jx",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Emma Solane",
    "channelId": "UCuf0X9My28XFwDXIZN_cKGQ",
    "spotifyId": "1a1VZfdCfLZn0gnoj34bGG",
@@ -20006,6 +20216,13 @@
    "spotifyId": "7zhKhSe2IZOZR5aEiw2Jyz",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Emrah Bayko",
+   "channelId": "UC6e7LmZFbtIutLdyeqwglng",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Emre Kart",
@@ -20153,6 +20370,13 @@
    "spotifyId": "1S7Az9RcKPqUVjKbkhWedw",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "EOA Records",
+   "channelId": "UCFQpPSfyZ0-bmsJJHLCcwnw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Eon Veil",
@@ -20348,7 +20572,7 @@
    "channelId": "UCFe9-vSsfpnuKFAHI4R4qgg",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Ersaldr Hall",
@@ -20356,6 +20580,13 @@
    "spotifyId": "6n9Z07XoNmzbqKw5OPkf8S",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Ertan Parlak",
+   "channelId": "UCXqiZG2Wa3QVXBF1nmHLDGg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "erturque",
@@ -20659,6 +20890,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Evara Linx",
+   "channelId": "UC4r4CKUOcbNtHC5EMMYfpTQ",
+   "spotifyId": "28aG1ObtmHy8x9bN7ti3qg",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Eve Of St Mark",
    "channelId": "UCNvy_cwRkhxDC6J8ZFGMpKQ",
    "spotifyId": "3Hx4iZeoZBiYwfqbkGEjgK",
@@ -20740,7 +20978,7 @@
    "channelId": "UC4o3mPE0ht8HsmaJDBCg8yA",
    "spotifyId": "5br7XnSvjU1jEKiMnaTV8u",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Evil Chicken",
@@ -21175,6 +21413,13 @@
    "spotifyId": "70b0lU3W9kVBBXzlNNGaEk",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "fana proje",
+   "channelId": "UC91C6FnZ5_VRwCR768Fg0kw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Fantasy Aura",
@@ -21714,6 +21959,13 @@
    "spotifyId": "2fvpPSuf8fk9aTME7MddFH",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Football FAN",
+   "channelId": "UC97IaIoRSTmkrcxpXbivwvQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Football MP3",
@@ -22647,13 +22899,6 @@
    "source": "cennoxx"
   },
   {
-   "name": "Gary",
-   "channelId": null,
-   "spotifyId": "67ssDslhG1TJ9TdVP6e0B5",
-   "confidence": "confirmed",
-   "source": "cennoxx"
-  },
-  {
    "name": "Gary Hanna",
    "channelId": "UCz4YWgkSuZzn3VUkIf0VUkQ",
    "spotifyId": "4UH5TrMnGiSLW6wgrYDM2H",
@@ -22771,6 +23016,13 @@
    "spotifyId": "23CSE6oPJbKI2spBsoGohn",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Gencay",
+   "channelId": "UCUIh5LJ4KQIQUMxhTWcXQQA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Gener8",
@@ -23169,7 +23421,7 @@
    "channelId": "UCIyz4-HshTaK7pOS8cck3PA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Gloom Blossom",
@@ -23401,6 +23653,13 @@
    "spotifyId": null,
    "confidence": "confirmed",
    "source": "surasshu,cevval"
+  },
+  {
+   "name": "Gøran Andersen",
+   "channelId": "UCX0Pwmb1m4R5pbUASwXPAgQ",
+   "spotifyId": "0tGZnBBGCdC5wA4NxYmb9E",
+   "confidence": "confirmed",
+   "source": "cennoxx"
   },
   {
    "name": "Görkem Leventoğlu",
@@ -24306,6 +24565,27 @@
    "source": "cennoxx"
   },
   {
+   "name": "Haysoundlab",
+   "channelId": "UCk8W6f1i5AnOTd7fyqCLJFw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
+   "name": "HAZARASYA",
+   "channelId": "UCf2WwcE-XXW6AOp_qjYDSgA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
+   "name": "HAZARASYA",
+   "channelId": "UCRHakRweZ-moQCM75WUaHuQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "HAZE // CTRL",
    "channelId": "UC77XUheya-qrtvM7xKUT8pw",
    "spotifyId": "05El5nJuBSdNBgCSVyZFWO",
@@ -24646,7 +24926,7 @@
    "channelId": "UC_XlShH7S94K0ZpMHR7AqEA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Henry Miguel",
@@ -24831,16 +25111,16 @@
    "source": "cennoxx"
   },
   {
-   "name": "Hirdens Ed",
-   "channelId": "UCSg9DGMxxCUScVQOABOaiwA",
-   "spotifyId": "2JYzymC2T0AG4RaPAiZ5Ea",
+   "name": "Himlensson",
+   "channelId": "UCu3fWazyzETNz-1FuOzDNnw",
+   "spotifyId": "0wx68vY2GdeIopFRGw9Q7s",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
   {
-   "name": "hiroki.",
-   "channelId": null,
-   "spotifyId": "0ii2WQQ7dvRV7wrGZ0LvQY",
+   "name": "Hirdens Ed",
+   "channelId": "UCSg9DGMxxCUScVQOABOaiwA",
+   "spotifyId": "2JYzymC2T0AG4RaPAiZ5Ea",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -26004,7 +26284,7 @@
    "channelId": "UCOwdwOQa9gcUSsSfB7x7nsA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Intimate Vibes",
@@ -27078,6 +27358,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Jeff Storys",
+   "channelId": "UCiGWjbUC1NYTUVJfDhPzWfg",
+   "spotifyId": "1VIN4rAcCqVCQWXIHgoT7D",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Jeffery Skinner",
    "channelId": "UC6UnBVj-J-Kl8PMpOKtAN6w",
    "spotifyId": "2XRfZBWvLODbFv63D9ZmOv",
@@ -28016,6 +28303,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Ju Alibekova",
+   "channelId": "UCqg8orC3BrpdA9YuI2ZjVtw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Juan1Love",
    "channelId": "UCrCfQPFsp5qUBK5OZFMe_ng",
    "spotifyId": "5KEXmG6eYlD1swKpHxM3QK",
@@ -28042,6 +28336,13 @@
    "spotifyId": "4koXG5mmZVpbeUUv2BeuIE",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Jude Ellington",
+   "channelId": null,
+   "spotifyId": "7wp1Rha84mXS2ShHZk2lSD",
+   "confidence": "confirmed",
+   "source": "cennoxx"
   },
   {
    "name": "Jude Haden",
@@ -28173,6 +28474,13 @@
    "name": "Jun AI",
    "channelId": "UCwHnwG0s7sY_ltKitD5Ts5g",
    "spotifyId": "2Seo3bji5CiQQsomVVmriy",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "June Calderia",
+   "channelId": null,
+   "spotifyId": "6enXSG29UXaTFL6qvO4HVB",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -28709,6 +29017,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Kara Music Production",
+   "channelId": "UCYFMlozx3HPT-qpyCtA0iyQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Kara nota",
    "channelId": "UCvWR7SUUL0PtR75xKtDb2hQ",
    "spotifyId": "3Hxy0svnh6BIX4MvsNCDnJ",
@@ -28749,6 +29064,13 @@
    "spotifyId": "01ZmorbFSnEdYIOlkHf6U4",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Karışık Kaset",
+   "channelId": "UCrVNRVsGxuL49j1Ups1Qqqw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Karl Herz",
@@ -28903,6 +29225,13 @@
    "spotifyId": "7om8vUuvFYXJtEMxHNI3Tb",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Kdr Glmz",
+   "channelId": "UCGh2e1m656RcorR7XbxwOrA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Kealux",
@@ -29097,6 +29426,13 @@
    "name": "Kevin Conner",
    "channelId": "UCgwlNvmcUyaIPkdlbVTnPMQ",
    "spotifyId": "0fxDTlpEoiPkMxJSPHyULG",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Kevin Iddon",
+   "channelId": "UC-Wv_ePElXFnfZS5oA1Buyg",
+   "spotifyId": "5x0oDGVqJBhIwkzOXWx93Q",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -29836,6 +30172,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "KOVA66",
+   "channelId": "UCtSuVXKfUtTQuEPVNkfjoaA",
+   "spotifyId": "7pHNoBBHCKuHcZRdQ55MOe",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "KPJ Beats",
    "channelId": "UCEkI-WduRdOVe60mQ0mMsxw",
    "spotifyId": "7FtuUAnIjcwZ1Cgz6gLlhm",
@@ -29882,7 +30225,7 @@
    "channelId": "UCPJzUMUILSJPA0iKgOGAqHw",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Krazy Kane",
@@ -29917,7 +30260,7 @@
    "channelId": "UCPi6LG91RpGCePOyu1IVZTA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Kristal Gandhi",
@@ -30134,7 +30477,7 @@
    "channelId": "UCJwsZIVEJhsPLrgSdHJrc2g",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "KYVRA",
@@ -30407,7 +30750,7 @@
    "channelId": "UCRutlWo11BR81RqyAxTJrWQ",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Laney Rae",
@@ -30665,6 +31008,13 @@
    "name": "Leidingz",
    "channelId": "UCYRvHYr_By4hyyTl0xKakEg",
    "spotifyId": "32m6pLtKCx1Tnw5N8qrYgv",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Leilani Cross",
+   "channelId": "UCzSJmvS0YPMpsb-hULmvNWA",
+   "spotifyId": "2FT2fJf6P1jF6eMTrGCEtv",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -30938,6 +31288,13 @@
    "name": "Liamsi",
    "channelId": "UC-j2zgteicQot6Bh3HOS5GQ",
    "spotifyId": "1NTt5oOfkrN5zsd3IMhfti",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Liana Wexler",
+   "channelId": "UCQ_kdi_ONGzosmb_BRLx46w",
+   "spotifyId": "57Ut9Byk3af4lsjE0JJ6Yb",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -32389,6 +32746,13 @@
    "spotifyId": "1JzVItLwsvpCMq42GxpxnZ",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Lume Anatolian",
+   "channelId": "UCUd_IRtMW0P3zAWsiZUoHVg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Lumen Echo",
@@ -34029,6 +34393,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "max Thorne",
+   "channelId": null,
+   "spotifyId": "5LoAIHebEfH1zhb7nRuefJ",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Maxky",
    "channelId": "UCza8czwtKMAwUejYuDA-Yug",
    "spotifyId": "2VvGxWImy1LDb2A5BhCmlM",
@@ -34293,6 +34664,13 @@
    "spotifyId": "4fLN4MdVopdfWB5nZ9p3at",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "MelankolikAkustikCover",
+   "channelId": "UC_9jxaoxzT-m7Pi_f75ijdQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Melinda Thorne",
@@ -34690,6 +35068,13 @@
    "name": "Meteor Grooves",
    "channelId": "UCs2V3xz7b4SHkZ0Iy4xenwg",
    "spotifyId": "6qL6KO85VKw3Heg9s90UNr",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Meter",
+   "channelId": "UCYqt9KJHXpkQhUOQL-MuDpQ",
+   "spotifyId": "5u883ydIc0OqMhplMjdSAE",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -35338,6 +35723,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Minah Lamie",
+   "channelId": "UC19bz3-EWXghouxPOggBSeg",
+   "spotifyId": "6Tcf08Fg0bN9grz2Ohi9RA",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Minako",
    "channelId": "UCW9JEdw-kZtFRZ6XLP3nClg",
    "spotifyId": "3cZsAKBrqjtook9HekB5Uy",
@@ -35807,6 +36199,13 @@
    "source": "soul-over-ai"
   },
   {
+   "name": "Mog Beats",
+   "channelId": "UCl7AAxI-r4sKLBCY2OknfAQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Moh Jaja Stiadi",
    "channelId": null,
    "spotifyId": "1GyOFYdh0g42DhfCg83qT0",
@@ -35933,6 +36332,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Monte Money",
+   "channelId": "UCI40sgQ84xaDlgMm6uQcWRQ",
+   "spotifyId": "4hasGqJvaO0rna1x8jg3D5",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Mood Wings",
    "channelId": "UC7zysSBjzjk_ogyIAr0NoGQ",
    "spotifyId": "0hdsFg1AMFEyVlmkeFjhOZ",
@@ -36035,7 +36441,7 @@
    "channelId": "UChrDDLN-bsLmztc3K7bLf1A",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Mörcy",
@@ -36064,13 +36470,6 @@
    "spotifyId": "5PTFI1cRjCIlXBH9SDSbYd",
    "confidence": "confirmed",
    "source": "soul-over-ai"
-  },
-  {
-   "name": "Morning on Canvas",
-   "channelId": "UCoHuBXJcIPB0zGBM-25mgmg",
-   "spotifyId": "2PCwMds8kTMO4F0GTdsPu1",
-   "confidence": "confirmed",
-   "source": "cennoxx"
   },
   {
    "name": "MORRIS DAMION WILLIAM SADA",
@@ -36167,6 +36566,13 @@
    "name": "Mr Chirp",
    "channelId": "UCqFDVj1bTsrH4t9Pv2Z4tlQ",
    "spotifyId": "2QqPnFgoUDjP53qOsiY3wR",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Mr FX",
+   "channelId": "UC0wIz0PeqSX0kmlsaX7d6KQ",
+   "spotifyId": "6544iE6MK3hO8338s7Xo1K",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -36463,6 +36869,20 @@
    "spotifyId": "6ZPqROhAoLfzQkXRLVzZoG",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Murat Yüksel",
+   "channelId": "UCWgpckLy2zRf4S7zuko_5Pw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
+   "name": "muratihkib",
+   "channelId": "UC_aSQt0FKjDhmhGKTPemSEw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Mursum",
@@ -37095,6 +37515,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Nara Lab",
+   "channelId": "UCvwjTio6u_bH3AXdtveiBWg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "NAREI",
    "channelId": "UC9wJP03jtDva6-M2WSqEaPQ",
    "spotifyId": "1owfarS2yw032xL4pUK5rB",
@@ -37345,6 +37772,13 @@
    "spotifyId": "0skf26fqMmZhiPTk9IPqcM",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Neo Klasik Türküler",
+   "channelId": "UC_kKzn45BaKMrwjBbx9nHng",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "neo pop",
@@ -37851,13 +38285,6 @@
    "source": "cennoxx"
   },
   {
-   "name": "NICKØ GLØIRE",
-   "channelId": "UCcSzxovEQlPyJapiygdbRLA",
-   "spotifyId": "1EbAQq8oSJdBqG0GW197vV",
-   "confidence": "confirmed",
-   "source": "cennoxx"
-  },
-  {
    "name": "Nicky Nightmare",
    "channelId": "UCMTYA6e25iT-nD5L-CIAovQ",
    "spotifyId": "0E9tOdknn9v6uFKQvK9YRx",
@@ -37954,6 +38381,13 @@
    "spotifyId": "41u2zpj6mkjF7uRYTC6JZB",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Nightfall Jazz",
+   "channelId": "UCjnH3d--5wHAYpegmDlTQOg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Nightmist Beats",
@@ -38821,7 +39255,7 @@
    "channelId": "UC8_DH7O_X9M9yXELRqxSwkw",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "NTLND.",
@@ -39244,6 +39678,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Oguz Bilgici Ki Music Production #KI #AI #Sunoai",
+   "channelId": "UCWJH-Bjy1bo4tbNFVoQYchA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Oğuzhan Ceyhan",
    "channelId": "UClVfd22vKx7caJCRA054g9w",
    "spotifyId": "2aK9Ez4YJYi99B1uNzSmbg",
@@ -39303,6 +39744,13 @@
    "name": "Olaf Schulkowski",
    "channelId": "UCXSCj51euRv_2k3ESxjDXqw",
    "spotifyId": "1B1p8r64BTmecpNm9jhlUc",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Old Ensemble",
+   "channelId": "UCZYRcmg55vufxmf-vkjENzg",
+   "spotifyId": "2Usl6FXXILdmnPdmTujZgp",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -40201,6 +40649,13 @@
    "spotifyId": "27tloJ3aC6I9WRtm51kvHY",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Pavel Bublík",
+   "channelId": "UCJSxBVuMF5LZ9I6vD-2KN-g",
+   "spotifyId": "6eyF4EoojDNRE5U0Qw20bE",
+   "confidence": "confirmed",
+   "source": "cennoxx"
   },
   {
    "name": "Paweł Kidyba Szumacher_84",
@@ -41342,6 +41797,13 @@
    "spotifyId": "0JYAYgDphby6LubfjrY0RW",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Psychedelic Anatolian Mix",
+   "channelId": "UCF5ePNwTvlvBt8f2eROvh-w",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Psychedelic Rock Cover",
@@ -43367,6 +43829,13 @@
    "source": "soul-over-ai"
   },
   {
+   "name": "Rockai",
+   "channelId": "UCXwyegjRt7_IVybWkpks3Ng",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Rockestra Club",
    "channelId": "UCHBM3Y6XCksNwLChMnCy3Cg",
    "spotifyId": "64m183nvcAcKBypyAdxvik",
@@ -44072,6 +44541,13 @@
    "spotifyId": "3HEoMfOdHSQXpZ3qFEYJdI",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "RYNO",
+   "channelId": "UCFZSVHPyxU1I4ww6cAG61pQ",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Ryze",
@@ -45131,6 +45607,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Sera Wren",
+   "channelId": "UCbCPGRv56GZdMeltsHUYa-w",
+   "spotifyId": "4nE4D3W49dVkSJ9uTExdEo",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Sera Yuna",
    "channelId": "UCZ9Cb378Pnbx5HXMkSP-xjQ",
    "spotifyId": "27DFsPKSowPccAwwleiLHV",
@@ -45383,6 +45866,13 @@
    "source": "surasshu"
   },
   {
+   "name": "Shad XXI",
+   "channelId": "UCBFv1iafbTLfu-p5x37QE4A",
+   "spotifyId": "3HWpF1r9JbhkrB3W1O86Oy",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Shadow And Flame",
    "channelId": "UCyOVyd8EVxEj5R4bAT09akw",
    "spotifyId": "4MTLN9lMjutyMSd9MrG7js",
@@ -45576,7 +46066,7 @@
    "channelId": "UCh0RH6wJPKs2KDcTSJWWNGA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Shelby Street Blues",
@@ -45589,6 +46079,13 @@
    "name": "Sheldon's Club",
    "channelId": null,
    "spotifyId": "0xDKS82JxkYZXauM8NUGKE",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Shemarry",
+   "channelId": "UCqUBEdL0pnFCYhPeghQYrcw",
+   "spotifyId": "0LpJbXHJd1mb5kPgS0nV2Q",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -45845,6 +46342,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Shuka Bu",
+   "channelId": "UC9m9FcvnAy-RGIB9KLYmR_g",
+   "spotifyId": "2iu8Oq1kEG2pFeRs6DziKq",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "SHUNÉ",
    "channelId": "UC_iq5fspwCQfzUDztznSXVQ",
    "spotifyId": "7DbLkdqZ8km640iDqL5BNn",
@@ -45919,7 +46423,7 @@
    "channelId": "UC1GtUrhXgr5TXvoJz-JSVPA",
    "spotifyId": "60jYXgwtN85f4yZEgORzaT",
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Sierra Ash",
@@ -46272,6 +46776,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Sisli Türküler",
+   "channelId": "UCcs-LtQgV8OJ1zBzqm6aVig",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "SISO Wave",
    "channelId": "UClRxY7lEeNqc6oezxGSpkKA",
    "spotifyId": "58QaqpkXN1fXiKBuEeatC3",
@@ -46338,6 +46849,13 @@
    "name": "Skalden",
    "channelId": "UCGeh5soWrMUgjI0NDp4n_ew",
    "spotifyId": "4OGL3vzTen91HnA7FLwdnT",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Skaldheim",
+   "channelId": "UCDzKFPl2BNUmJHMfc9IL42g",
+   "spotifyId": "7kbfqlhYMy0IHtKRiWOIuw",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -46683,6 +47201,13 @@
    "spotifyId": "4WiywJ8oKBCXJRWJ1Xz03y",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "smahaproduction",
+   "channelId": "UCiicM0st1kbmO8OU8xbq5JA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "SMARTYR",
@@ -47131,6 +47656,13 @@
    "spotifyId": "4D2ZhIJec6wVfseZZbh49x",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Solgun Rüzgar",
+   "channelId": "UCPzmPppStC4X-c2UvsWvLjA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Solitary Haze",
@@ -48271,7 +48803,7 @@
    "channelId": "UCAKPo8Y8HJQs3J_ns2glSDw",
    "spotifyId": "2JZ25oVb5nRnUuEO6zBIPh",
    "confidence": "confirmed",
-   "source": "surasshu,cennoxx"
+   "source": "surasshu,cevval,cennoxx"
   },
   {
    "name": "Stella Nova",
@@ -48778,13 +49310,6 @@
    "source": "cennoxx"
   },
   {
-   "name": "Sunfloero",
-   "channelId": "UCBuwm4KZ9-nkD3g3DO0oRgw",
-   "spotifyId": "1JXWGRbT6a56RMsa5jcWg3",
-   "confidence": "confirmed",
-   "source": "cennoxx"
-  },
-  {
    "name": "SUNG HSIN YI",
    "channelId": "UCkC7gK7oBEw2kbkz90RiIUQ",
    "spotifyId": "2hZtbLvifoJxDzD82KieAm",
@@ -49275,6 +49800,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Synthetic Music Lab",
+   "channelId": "UCHsA0t3U1wkEBMPaVGGGNFA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Synthetic Society",
    "channelId": "UCw-pm3GAXxZxxRCgvKkXNDg",
    "spotifyId": "2PZLb2ZHXGsOkeHtz3f9rM",
@@ -49548,6 +50080,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Taş Plak Rock",
+   "channelId": "UCTG8HcZ7o-0yy0uYl2mLLLw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Tash Courtenay-Smith",
    "channelId": "UC48_YsBMT8TBpXE3XMFtQVg",
    "spotifyId": "5wddwsWrcabcJpeg9LxIUT",
@@ -49769,7 +50308,7 @@
    "channelId": "UCkOI3qAPHzrIIiOaJnXmuNA",
    "spotifyId": "0vJXgqswScnbMMJNBZHpe3",
    "confidence": "confirmed",
-   "source": "cennoxx"
+   "source": "cevval,cennoxx"
   },
   {
    "name": "Teresa CockPit",
@@ -49832,7 +50371,7 @@
    "channelId": "UCj9K8sk6ELlbi-r0SmnjJGA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Tetsa",
@@ -49846,7 +50385,7 @@
    "channelId": "UCXrP9ejkZODepxEvzvOJuWw",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "TETSUNØ",
@@ -50701,6 +51240,13 @@
    "spotifyId": "2rpB7s24ldCil5WpSiu2CU",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "The LoZers",
+   "channelId": "UCjrSzi6QiyQUreEXVL6mJzA",
+   "spotifyId": "0oktj0aDOmWHYwZ9JHG7DP",
+   "confidence": "confirmed",
+   "source": "cennoxx"
   },
   {
    "name": "The LSyron",
@@ -52012,6 +52558,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Tina Lm",
+   "channelId": "UCJgU6kWTkSGGhV4LodTNAcQ",
+   "spotifyId": "5cvUnJRb4GE1xrARc9ZzkY",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Tina Paloma",
    "channelId": null,
    "spotifyId": "4BfUdD7RephmrytPwQoB3h",
@@ -52218,6 +52771,13 @@
    "name": "Tolv Poäng",
    "channelId": "UCWRFWGOEy0YXq2blmHFDkCw",
    "spotifyId": "56S1ti71srNobjPgMHpBiY",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Tom Ancestral",
+   "channelId": "UCzO-MMW1Sb2mrYynjYUZhtg",
+   "spotifyId": "3IcFrJFR2vBNALQjJDrCwZ",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -52859,6 +53419,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "TUN ANATOLIAN RHYTHM",
+   "channelId": "UC9Nhpc3fMC-jAaNsgPdyd9g",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Tune Amok",
    "channelId": "UCdgNjHMPwtw0grOsYuJaT9Q",
    "spotifyId": "74hje5e4mNMxHqxqQbGZ8i",
@@ -52899,6 +53466,13 @@
    "spotifyId": "7x4gADv3QEOqXohYD5Gejd",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Türk Blues",
+   "channelId": "UCYjLr5yHHAw_bRab8HcN5gA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Turkelrap",
@@ -53122,7 +53696,7 @@
    "channelId": "UCSthfM__-som_meovwac6XA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "Ullrich Salz",
@@ -54476,13 +55050,6 @@
    "source": "cennoxx"
   },
   {
-   "name": "Vittorio Chevalier",
-   "channelId": "UCJCpVIGWx1yvY6-VST_pYmA",
-   "spotifyId": "1jj7Lyns1DFOP1AqQETCza",
-   "confidence": "confirmed",
-   "source": "cennoxx"
-  },
-  {
    "name": "Vive",
    "channelId": "UCVKMKXkRjxKsUaHj_Vvugaw",
    "spotifyId": "0EaSkrjoixWnExXSv47Auv",
@@ -54915,6 +55482,13 @@
    "spotifyId": "1S6iW5MuRJyYlPjydRAaX8",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Waves of Anatolia",
+   "channelId": "UCoFWh_3DyEE9zAk5BncjlTg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Waves of the World Music",
@@ -55463,6 +56037,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Woice Music",
+   "channelId": "UCB0Hyt54VvyCX_ANYUhFndA",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
+  },
+  {
    "name": "Woke Up Sxd",
    "channelId": "UC4m8ATW9rlgSA95mJuf86bA",
    "spotifyId": "7h1BNXGjcisnXOrmXZzEd8",
@@ -55789,7 +56370,7 @@
    "channelId": "UCaVPQ-XYVRAsxWfE3QUlH4Q",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "xristxan",
@@ -55909,6 +56490,13 @@
    "spotifyId": "7GFKd0p7559tGHwVp91sEt",
    "confidence": "confirmed",
    "source": "soul-over-ai"
+  },
+  {
+   "name": "Yapay Nağmeler",
+   "channelId": "UCbYArkXFCT7bTYBbgEWwRwg",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Yara Nocturne",
@@ -56044,6 +56632,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Yodel Metal",
+   "channelId": "UC1NgxzT4npXEoJ2FW5j82FQ",
+   "spotifyId": "3NR8MZykOABcKmt15d8Mqf",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Yoga Alice",
    "channelId": "UCz_bK8ZTjroeLFwqcmKqBnQ",
    "spotifyId": "2gUxMyyx4ZCKC8xcQoMM0G",
@@ -56063,6 +56658,20 @@
    "spotifyId": "6G1DuBWZgQr5KZQaMf6pTK",
    "confidence": "confirmed",
    "source": "cennoxx"
+  },
+  {
+   "name": "Yoko Shimomura",
+   "channelId": "UCfJccS1OZgGgpYCf5jxtKaA",
+   "spotifyId": "2uDsUIyCIqk9wKj17I8WAH",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "Yol Türküleri",
+   "channelId": "UCNSgty2yjWf2CDqiCAgAxUw",
+   "spotifyId": null,
+   "confidence": "confirmed",
+   "source": "cevval"
   },
   {
    "name": "Yolkhead",
@@ -56485,6 +57094,13 @@
    "source": "cennoxx"
   },
   {
+   "name": "Zephon",
+   "channelId": "UCL1YGDrSdSMTSbU5MC8_3fg",
+   "spotifyId": "26DLs7CGcBiS0Wg1g9TFvc",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
    "name": "Zephyr",
    "channelId": "UCU2VTA2zypeY73jld3kwlcw",
    "spotifyId": "0VrO5R5YTjAGGLyj1eJHek",
@@ -56719,6 +57335,13 @@
    "name": "Λ Lambda",
    "channelId": "UCdP0NABEf2jmitNVsyCxCFw",
    "spotifyId": "3733NkjUqFeBKyhkuhrcH2",
+   "confidence": "confirmed",
+   "source": "cennoxx"
+  },
+  {
+   "name": "ΛFRO VIKING",
+   "channelId": "UCr_8k6v1j7GbmZzgkz79H5g",
+   "spotifyId": "7kFpFLtVvtLywQgnPNb5Fk",
    "confidence": "confirmed",
    "source": "cennoxx"
   },
@@ -57672,7 +58295,7 @@
    "channelId": "UCYGK9Swn590kd5R3-xgQvuA",
    "spotifyId": null,
    "confidence": "confirmed",
-   "source": "surasshu"
+   "source": "surasshu,cevval"
   },
   {
    "name": "光 乃 愛",
