@@ -85,6 +85,18 @@ for (const id of new Set(eye.match(/artist\/([a-zA-Z0-9]{22})/g)?.map((m) => m.s
   add({ spotifyId: id, confidence: 'confirmed', source: 'eye-wave' });
 }
 
+// --- enrichment: name backfill from sources/resolved-names.json (tools/resolve-new.mjs) ---
+// Id-only rows (nameless cevval channels, bare eye-wave ids) carry no name, so the
+// id-keyed lookup must run before the name-keyed one below can reach them.
+try {
+  const names = JSON.parse(readFileSync(src('resolved-names.json'), 'utf8'));
+  for (const e of merged.values()) {
+    if (e.name) continue;
+    const n = names[e.channelId] ?? names[e.spotifyId];
+    if (typeof n === 'string' && n.trim()) e.name = n.trim();
+  }
+} catch { /* no resolved-names.json — id-only rows stay nameless */ }
+
 // --- enrichment: fill missing ids from sources/resolved.json (tools/resolve-ids.mjs output) ---
 // Regex-validate values so recorded misses (null) and odd keys never leak into ids.
 try {
