@@ -157,5 +157,8 @@ if (!DRY) {
   }
   writeFileSync(OUT, JSON.stringify({ yt: store.yt, sp: store.sp, meta: { updatedAt: new Date().toISOString() } }, null, 1));
   console.log(`resolved.json updated (${Object.keys(store.yt).length} yt, ${Object.keys(store.sp).length} sp)`);
-  writeFileSync(join(root, 'sources', 'resolved-names.json'), JSON.stringify(Object.fromEntries(resolvedNames), null, 1));
+  // Merge: targets only cover entries new since the baseline, so earlier runs' names must survive.
+  const NAMES = join(root, 'sources', 'resolved-names.json');
+  const prevNames = existsSync(NAMES) ? JSON.parse(readFileSync(NAMES, 'utf8')) : {};
+  writeFileSync(NAMES, JSON.stringify({ ...prevNames, ...Object.fromEntries(resolvedNames) }, null, 1));
 }
