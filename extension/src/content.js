@@ -73,7 +73,8 @@ function buildIndex(blocklist, userBlocklist) {
   state.byName = new Map();
   for (const entry of [...(blocklist?.artists ?? []), ...(userBlocklist?.artists ?? [])]) {
     if (entry.channelId) state.byChannelId.set(entry.channelId, entry);
-    if (entry.name) state.byName.set(norm(entry.name), entry);
+    // machine-scored entries match by id only: a name hit would catch homonyms
+    if (entry.name && entry.confidence !== 'heuristic') state.byName.set(norm(entry.name), entry);
   }
   console.log(TAG, 'index built:', state.byChannelId.size, 'channel ids,', state.byName.size, 'names');
 }

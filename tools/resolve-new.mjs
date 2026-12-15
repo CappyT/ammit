@@ -29,8 +29,11 @@ const baseYT = new Set(base.artists.map((a) => a.channelId).filter(Boolean));
 const baseSP = new Set(base.artists.map((a) => a.spotifyId).filter(Boolean));
 const isNew = (a) => (!a.channelId || !baseYT.has(a.channelId)) && (!a.spotifyId || !baseSP.has(a.spotifyId));
 
-// only rows missing exactly one side — nothing to cross-resolve otherwise
-const targets = bl.artists.filter(isNew).filter((a) => (a.channelId ? 1 : 0) + (a.spotifyId ? 1 : 0) === 1).slice(0, LIMIT);
+// only rows missing exactly one side — nothing to cross-resolve otherwise.
+// Skip machine-scored entries and AiSList channels (AI content in general, not
+// only music): a name-matched counterpart there would be a guess, then bannable.
+const resolvable = (a) => a.confidence !== 'heuristic' && a.source !== 'aislist';
+const targets = bl.artists.filter(isNew).filter(resolvable).filter((a) => (a.channelId ? 1 : 0) + (a.spotifyId ? 1 : 0) === 1).slice(0, LIMIT);
 console.log(`${targets.length} new entries to cross-resolve`);
 
 async function fetchBackoff(url, opts) {

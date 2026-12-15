@@ -57,7 +57,8 @@ function buildIndex(blocklist, userBlocklist) {
   state.byName = new Map();
   for (const e of [...(blocklist?.artists ?? []), ...(userBlocklist?.artists ?? [])]) {
     if (e.spotifyId) state.bySpotifyId.set(e.spotifyId, e);
-    if (e.name) state.byName.set(norm(e.name), e);
+    // machine-scored entries match by id only: a name hit would catch homonyms
+    if (e.name && e.confidence !== 'heuristic') state.byName.set(norm(e.name), e);
   }
   console.log(TAG, 'index:', state.bySpotifyId.size, 'spotify ids,', state.byName.size, 'names');
 }

@@ -1,0 +1,32 @@
+{
+ "drop": {
+  "sp:3SozjO3Lat463tQICI9LcE": "cennoxx lists 'Zara Larsson'; the id is Tyla",
+  "sp:3tMLo1k3iUo82coMLWXzxq": "cennoxx lists 'Paspartuu'; the id is Henry Purcell",
+  "sp:7zHhscQ9kdR9fNGAffWz6z": "cennoxx lists 'AI Cover Station'; the id is Blue Man Group",
+  "sp:3u3c4OmCbU7PDgDvyYWfpM": "cennoxx lists 'XI'; the id is BEAT MARIO",
+  "sp:4ucgeirlvAN4RvASaInmdJ": "cennoxx lists 'Newie'; the id is DJ Maryko",
+  "sp:5is9HoJkUz6JUezOuvOgVQ": "cennoxx lists 'Effeltricher Fosanochtsverein'; the id is Bleedwaafer",
+  "sp:6pNgnvzBa6Bthsv8SrZJYl": "cennoxx lists 'Stine Tveit'; the id is Hatsune Miku",
+  "sp:20mHWxTgfgQQhZgSRaw2Kf": "cennoxx lists 'Tom Snare'; the id is Electro Symphony (zoundhub rating 2)",
+  "sp:7cc7SA1rKTptMRO9bd3cFQ": "cennoxx lists 'Nossy'; the id is Epsteiny (zoundhub rating 2)",
+  "sp:7zp4kPQldMPLnwIZINS1Vq": "cennoxx lists 'AFFRONT'; the id is DJ Playa (zoundhub rating 2)"
+ },
+ "rename": {
+  "sp:0fWkUYGZd8WnFwI0eVZodU": { "name": "THE VANEVERSE", "reason": "cennoxx name 'AceVane' is stale" },
+  "sp:5dGsIOepO9ufQlXjW8KrPL": { "name": "Neptunica", "reason": "cennoxx name 'Ambrella' is stale" },
+  "sp:0dLkg1DFHDcLgCW2th7wSU": { "name": "DJ TYNA", "reason": "cennoxx name 'Bandita' is stale" },
+  "sp:2yoVizClsMg9nfROlJGWAj": { "name": "Disco Demour", "reason": "cennoxx name 'Bass Horizons' is stale" },
+  "sp:36hrgutY2aR2tlGnAyLBAs": { "name": "Doland Burner sku", "reason": "cennoxx name 'Dj sprirtual' is stale" },
+  "sp:25313HNUWAvdKoPz0mn1ie": { "name": "Geisiel Reis", "reason": "cennoxx name 'Duda Luz' is stale" },
+  "sp:2IeXVQhwI90pJlpuS6pDmO": { "name": "Iron Strings Collective", "reason": "cennoxx name 'Fog And Steel' is stale" },
+  "sp:52QIX1G7NJPAZaYUK08xgN": { "name": "AuraWave", "reason": "cennoxx name 'Jon Carter' is stale and matches a real DJ" },
+  "sp:5VB3fXN4ciQhNE5e4sQkGq": { "name": "Sigenz", "reason": "cennoxx name 'MFmusic' is stale" },
+  "sp:2Sy61OuXjsUb5uOznTkAfe": { "name": "August Church", "reason": "cennoxx name 'Sunset Chasers' is stale" },
+  "sp:7sBpBkM7FX8akxScomqmGi": { "name": "Tula Wolf", "reason": "cennoxx name 'The Niiji's' is stale" },
+  "sp:0T9KJxvUBkUAupX77j0fG0": { "name": "Blind Soul Contradiction", "reason": "cennoxx name 'Thee Wrecking Crew' is stale" },
+  "sp:7LjL1hRdEyGiiDFOdxC2Fs": { "name": "AMARI", "reason": "cennoxx name 'JANAE' is stale" },
+  "sp:6mTitg6XY6Z5cJPM5WZBbD": { "name": "KVLT", "reason": "cennoxx name 'Matthegomezcia' is stale" },
+  "sp:5Ommbpbox4mBVGfwH5t9EU": { "name": "Moszie Music", "reason": "cennoxx name 'Moszie AI Music' is stale" },
+  "sp:2c7KeYNAGzJdprwCPNGvJm": { "name": "Sia vibes", "reason": "cennoxx name 'Nølive Vibes' is stale" }
+ }
+}

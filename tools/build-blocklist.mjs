@@ -5,6 +5,11 @@
 //  - cevval.txt       (uBlock filter list — YouTube UC ids in rules)
 //  - cennoxx.csv      (CennoxX/spotify-ai-blocker — "artist,id" CSV, name + Spotify id)
 //  - eyewave.txt      (eye-wave/spotify-ai-blocklist — Spotify artist URLs, one per line)
+//  - lovedmusic.csv   (gounetmusic/loved-music-ai-artists — "artist,id" CSV, CC BY 4.0, credit loved.music)
+//  - zoundhub.json    (zoundhub.com/data/artists-all.json — Spotify id + heuristic rating 1-5)
+//  - mankidev.json    (mankidev/aimusic-blocklist — crawler-scored YouTube Music channels)
+//  - aislist.txt      (Override92/AiSList — YouTube channel ids, CC BY-NC 4.0)
+//  - overrides.json   (local corrections: `drop` / `rename` by "sp:<id>" or "yt:<id>")
 // Each entry carries whichever identifiers are known (channelId / spotifyId / name);
 // the extension matches YT Music by channelId+name and Spotify by spotifyId+name.
 // Usage: node tools/build-blocklist.mjs
@@ -17,7 +22,9 @@ const src = (f) => join(root, 'sources', f);
 
 // Curated-list entries are id-anchored and ship as 'confirmed' — the
 // 'community' tier is reserved for crowd promotions made by the backend.
-const CONFIDENCE_RANK = { confirmed: 2, community: 1 };
+// 'heuristic' marks machine-scored lists: the extension matches them by id only
+// (never by name) and never escalates them to a Spotify ban.
+const CONFIDENCE_RANK = { confirmed: 2, community: 1, heuristic: 0 };
 const norm = (s) => (s || '').trim().toLowerCase();
 
 // Keyed by the strongest available identifier so entries for the same artist
@@ -85,6 +92,43 @@ for (const id of new Set(eye.match(/artist\/([a-zA-Z0-9]{22})/g)?.map((m) => m.s
   add({ spotifyId: id, confidence: 'confirmed', source: 'eye-wave' });
 }
 
+// --- loved.music (hand-verified Spotify id + name, same CSV shape as cennoxx) ---
+for (const line of readFileSync(src('lovedmusic.csv'), 'utf8').split('\n').slice(1)) {
+  const m = line.trim().match(/^(.*),([a-zA-Z0-9]{22})$/);
+  const name = m?.[1].trim().replace(/^"(.*)"$/, '$1').replace(/""/g, '"');
+  if (m) add({ name: name || null, spotifyId: m[2], confidence: 'confirmed', source: 'loved.music' });
+}
+
+// --- zoundhub: rating 5 adds entries; rating 1 (weakest AI signals) drops the
+// entry with that Spotify id, applied with the overrides below. soul-over-ai
+// entries are kept: curated by hand with both ids, often with a disclosure. ---
+const zoundhub = JSON.parse(readFileSync(src('zoundhub.json'), 'utf8')).artists;
+for (const a of zoundhub) {
+  if (a.rating === 5 && /^[a-zA-Z0-9]{22}$/.test(a.id)) add({ name: a.name, spotifyId: a.id, confidence: 'heuristic', source: 'zoundhub' });
+}
+const zoundhubLow = new Set(zoundhub.filter((a) => a.rating === 1).map((a) => `sp:${a.id}`));
+
+// --- mankidev crawler (YouTube Music channel id + name) ---
+for (const a of JSON.parse(readFileSync(src('mankidev.json'), 'utf8')).artists) {
+  if (/^UC[\w-]{22}$/.test(a.channelId)) add({ name: a.name, channelId: a.channelId, confidence: 'heuristic', source: 'mankidev' });
+}
+
+// --- AiSList (curated YouTube channel ids, AI content in general, not only music) ---
+for (const id of new Set(readFileSync(src('aislist.txt'), 'utf8').match(/^UC[\w-]{22}$/gm) ?? [])) {
+  add({ channelId: id, confidence: 'confirmed', source: 'aislist' });
+}
+
+// --- local corrections from sources/overrides.json ---
+// Upstream rows sometimes pair a name with another artist's id. `rename` fixes a
+// stale name before the name-keyed enrichment can attach a homonym's channel;
+// `drop` removes ids that belong to a different (real) artist, applied last.
+const overrides = JSON.parse(readFileSync(src('overrides.json'), 'utf8'));
+const idKeys = (e) => [e.channelId && `yt:${e.channelId}`, e.spotifyId && `sp:${e.spotifyId}`].filter(Boolean);
+for (const e of merged.values()) {
+  const k = idKeys(e).find((k) => overrides.rename[k]);
+  if (k) e.name = overrides.rename[k].name;
+}
+
 // --- enrichment: name backfill from sources/resolved-names.json (tools/resolve-new.mjs) ---
 // Id-only rows (nameless cevval channels, bare eye-wave ids) carry no name, so the
 // id-keyed lookup must run before the name-keyed one below can reach them.
@@ -130,13 +174,18 @@ for (const e of merged.values()) {
   if (target.spotifyId) byId.set(`sp:${target.spotifyId}`, target);
 }
 
-const artists = folded.sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''));
+const lowRated = (e) => idKeys(e).some((k) => zoundhubLow.has(k)) && !e.source.split(',').includes('soul-over-ai');
+const artists = folded
+  .filter((e) => !idKeys(e).some((k) => overrides.drop[k]) && !lowRated(e))
+  .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''));
+
 const out = {
   version: 3,
   updated: new Date().toISOString().slice(0, 10),
   stats: {
     total: artists.length,
     confirmed: artists.filter((a) => a.confidence === 'confirmed').length,
+    heuristic: artists.filter((a) => a.confidence === 'heuristic').length,
     withChannelId: artists.filter((a) => a.channelId).length,
     withSpotifyId: artists.filter((a) => a.spotifyId).length,
   },

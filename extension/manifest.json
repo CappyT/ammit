@@ -17,7 +17,7 @@
       "strict_min_version": "142.0"
     }
   },
-  "permissions": ["storage", "alarms", "declarativeNetRequest", "scripting"],
+  "permissions": ["storage", "unlimitedStorage", "alarms", "declarativeNetRequest", "scripting"],
   "host_permissions": [
     "https://music.youtube.com/*",
     "https://open.spotify.com/*",
