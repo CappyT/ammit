@@ -179,18 +179,25 @@ const artists = folded
   .filter((e) => !idKeys(e).some((k) => overrides.drop[k]) && !lowRated(e))
   .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''));
 
-const out = {
+const artifact = (list) => ({
   version: 3,
   updated: new Date().toISOString().slice(0, 10),
   stats: {
-    total: artists.length,
-    confirmed: artists.filter((a) => a.confidence === 'confirmed').length,
-    heuristic: artists.filter((a) => a.confidence === 'heuristic').length,
-    withChannelId: artists.filter((a) => a.channelId).length,
-    withSpotifyId: artists.filter((a) => a.spotifyId).length,
+    total: list.length,
+    confirmed: list.filter((a) => a.confidence === 'confirmed').length,
+    heuristic: list.filter((a) => a.confidence === 'heuristic').length,
+    withChannelId: list.filter((a) => a.channelId).length,
+    withSpotifyId: list.filter((a) => a.spotifyId).length,
   },
-  artists,
-};
+  artists: list,
+});
 
-writeFileSync(join(root, 'extension', 'data', 'blocklist.json'), JSON.stringify(out, null, 1));
-console.log('blocklist.json written:', JSON.stringify(out.stats));
+// blocklist.json: the full list, the backend's SEED_URL (kept out of the package).
+// blocklist-bundle.json: the packaged seed. addons-linter rejects files over 5 MB,
+// so AiSList-only entries reach users only through the backend sync.
+const full = artifact(artists);
+const bundle = artifact(artists.filter((a) => a.source !== 'aislist'));
+writeFileSync(join(root, 'extension', 'data', 'blocklist.json'), JSON.stringify(full, null, 1));
+writeFileSync(join(root, 'extension', 'data', 'blocklist-bundle.json'), JSON.stringify(bundle, null, 1));
+console.log('blocklist.json written:', JSON.stringify(full.stats));
+console.log('blocklist-bundle.json written:', JSON.stringify(bundle.stats));

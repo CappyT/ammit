@@ -6,13 +6,13 @@ if (typeof browser !== 'undefined') globalThis.chrome = browser;
 // manifest's background.scripts array, chrome's classic worker loads it here.
 if (typeof AMMIT_DEFAULTS === 'undefined' && typeof importScripts === 'function') importScripts('config.js');
 
-const SEED_URL = chrome.runtime.getURL('data/blocklist.json');
+const SEED_URL = chrome.runtime.getURL('data/blocklist-bundle.json'); // packaged subset, see tools/build-blocklist.mjs
 const SYNC_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const SYNC_ALARM = 'ammit-sync';
 const MB_UA = 'ammit/0.4 (https://github.com/CappyT/ammit; AI-music blocklist extension)';
 
 // Refresh the bundled blocklist on every install/update so rebuilds of
-// data/blocklist.json land in storage. User data (whitelist, userBlocklist)
+// data/blocklist-bundle.json land in storage. User data (whitelist, userBlocklist)
 // lives in separate keys and is never touched here.
 chrome.runtime.onInstalled.addListener(async () => {
   const seed = await (await fetch(SEED_URL)).json();

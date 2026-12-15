@@ -26,7 +26,7 @@ jobs:
       - name: web-ext lint (firefox manifest)
         run: |
           node tools/build-manifest.mjs firefox
-          npx --yes web-ext lint --source-dir extension
+          npx --yes web-ext lint --source-dir extension --ignore-files data/blocklist.json
           git checkout extension/manifest.json
 
   extension:
@@ -37,10 +37,10 @@ jobs:
       - name: package extension (per-browser manifests)
         run: |
           node tools/build-manifest.mjs chrome
-          (cd extension && zip -r ../ammit-chrome-${GITHUB_REF_NAME//\//-}.zip . -x 'icons/ammit.svg')
+          (cd extension && zip -r ../ammit-chrome-${GITHUB_REF_NAME//\//-}.zip . -x 'icons/ammit.svg' 'data/blocklist.json')
           git checkout extension/manifest.json
           node tools/build-manifest.mjs firefox
-          (cd extension && zip -r ../ammit-firefox-${GITHUB_REF_NAME//\//-}.xpi . -x 'icons/ammit.svg')
+          (cd extension && zip -r ../ammit-firefox-${GITHUB_REF_NAME//\//-}.xpi . -x 'icons/ammit.svg' 'data/blocklist.json')
           git checkout extension/manifest.json
       - uses: actions/upload-artifact@v4
         with:
@@ -79,7 +79,7 @@ jobs:
           fi
           node tools/build-manifest.mjs firefox
           npx --yes web-ext sign --source-dir extension --channel listed \
-            --approval-timeout 0 --ignore-files icons/ammit.svg 2>&1 | tee sign.log
+            --approval-timeout 0 --ignore-files icons/ammit.svg data/blocklist.json 2>&1 | tee sign.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ] && grep -qi "already exists" sign.log; then
             echo "version already on amo — ok"
@@ -113,5 +113,5 @@ jobs:
             exit 0
           fi
           node tools/build-manifest.mjs chrome
-          (cd extension && zip -r ../ammit-chrome.zip . -x 'icons/ammit.svg')
+          (cd extension && zip -r ../ammit-chrome.zip . -x 'icons/ammit.svg' 'data/blocklist.json')
           npx --yes chrome-webstore-upload-cli@3 upload --source ammit-chrome.zip --auto-publish
