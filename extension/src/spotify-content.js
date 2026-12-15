@@ -100,9 +100,10 @@ function matchOne({ spotifyId, name }) {
 // (the curated index AI slop is reliably absent from — the scorer's own +3
 // signal, inverted). Solo tracks are out of scope: an artist never vouches
 // for themselves, and neither does a blocklisted or AI-scored collaborator.
-function clearlyHuman(artists) {
+function clearlyHuman(artists, exclude = new Set()) {
   if (artists.length < 2) return null;
   return artists.find((a) => {
+    if (exclude.has(a.spotifyId)) return false;
     if (isWhitelisted(a)) return true;
     if (matchOne(a)) return false;
     const entry = a.spotifyId ? state.verdictCache[a.spotifyId] : null;
@@ -196,6 +197,18 @@ async function onChange() {
       const v = await evaluateArtist(a);
       if (v) verdicts.push({ artist: a, ...v });
     }
+    // Spotify's AI Persona badge acts like the blocklist (same human-collaborator
+    // rule); only the self-disclosed CONFIRMED tier is bannable.
+    // A Persona artist never vouches for itself as the "human collaborator".
+    // An 'ai' verdict keeps its own ban under heuristicAuto.
+    const persona = verdicts.filter((v) => AI_PERSONA.has(v.persona));
+    const ids = new Set(persona.map((v) => v.artist.spotifyId));
+    if (persona.length && !clearlyHuman(cur.artists, ids)) {
+      console.log(TAG, 'PLATFORM label (AI Persona):', persona.map((v) => `${v.artist.name} ${v.persona}`).join(', '));
+      const ban = (v) => v.persona === 'CONFIRMED' || (state.heuristicAuto && v.res.verdict === 'ai');
+      await nuke(persona.map((v) => ({ ...v.artist, ban: ban(v) })), cur.trackId);
+      return;
+    }
     for (const v of verdicts) {
       if (v.res.verdict === 'ai') actOnAiVerdict(v.artist, v.res, cur.trackId, v.fresh);
     }
@@ -267,10 +280,14 @@ function actOnAiVerdict(artist, res, trackId, fresh) {
 // computed, not from cache — or null when no verdict is available (inflight in
 // another tab, extraction failed). Deliberately does NOT act on the verdict:
 // the caller acts only after the whole collab is scored.
+const AI_PERSONA = new Set(['CONFIRMED', 'LIKELY']);
+
 async function evaluateArtist(artist) {
   const cid = artist.spotifyId;
-  const cached = cachedVerdict(state.verdictCache[cid]);
-  if (cached) return { res: cached, fresh: false };
+  const prev = state.verdictCache[cid];
+  // Entries cached before the persona field existed lack the key: re-extract.
+  const cached = prev?.features && 'aiPersona' in prev.features ? cachedVerdict(prev) : null;
+  if (cached) return { res: cached, fresh: false, persona: prev.features.aiPersona };
   if (state.inflight.has(cid)) return null;
   state.inflight.add(cid);
   try {
@@ -289,7 +306,7 @@ async function evaluateArtist(artist) {
     chrome.runtime.sendMessage({ type: 'cache-verdict', key: cid, entry });
 
     refreshWidget();
-    return { res, fresh: true };
+    return { res, fresh: true, persona: features.aiPersona };
   } catch (e) {
     console.warn(TAG, 'heuristic failed for', artist.name, String(e));
     return null;

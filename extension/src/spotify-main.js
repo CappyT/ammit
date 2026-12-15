@@ -127,6 +127,9 @@
         // verdict when present — zero on every confirmed-AI calibration sample.
         concerts: a.goods?.concerts?.totalCount ?? a.goods?.events?.concerts?.totalCount ?? null,
         merch: a.goods?.merch?.totalCount ?? a.goods?.merch?.items?.length ?? null,
+        // Spotify's own "AI Persona" badge: CONFIRMED (self-disclosed), LIKELY
+        // (Spotify review) or null. Not a scorer input: the caller acts on it.
+        aiPersona: a.onPlatformReputationTrait?.verification?.aiPersona ?? null,
       };
     } catch (e) {
       return { _err: String(e) };
