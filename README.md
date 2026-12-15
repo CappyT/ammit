@@ -10,12 +10,20 @@ artist-ban (Spotify).
 
 ## How it works — YouTube Music
 
-A content script observes the `ytmusic-player-bar` for track changes and extracts
-every credited artist from the byline — channel links *and* plain-text names
-(labels and artists without a channel page get no link) — then matches each one
-against a bundled blocklist (O(1) lookup by channel ID and normalized name). On
-a match it clicks dislike (idempotent via the `like-status` attribute), waits
-400ms for the feedback request to fire, then clicks next.
+A content script observes the `ytmusic-miniplayer` player bar for track changes.
+The bar shows artist names only (its byline anchors have no `href`), so the
+script reads the video id from the player's title link and gets every credited
+artist, with channel ids, from InnerTube `next`. It matches each artist against
+a bundled blocklist (O(1) lookup by channel ID and normalized name). On a match
+it clicks dislike (idempotent via `aria-pressed`), waits 400ms for the feedback
+request to fire, then clicks next.
+
+For a track with no blocklist match, the script reads YouTube's own AI
+disclosure ("How this was made: Made with AI"). Only `next` with the `WEB`
+client carries it; the section text is localized, so the script matches the
+link to the altered-or-synthetic-content help article (`answer/15447836`). A
+disclosed track is handled like a blocklist match. Only the whitelist overrules
+it.
 
 ## How it works — Spotify
 
@@ -33,6 +41,12 @@ Ads carry no artist link, so they're ignored. Tracks are keyed by per-track id
 (cover-link `uri`, else album+title) so consecutive songs by the same blocked
 artist each get skipped — a ban does not stop an already-queued track.
 
+Spotify's own **AI Persona** badge acts like a blocklist match: the artist
+overview carries `onPlatformReputationTrait.verification.aiPersona`
+(`CONFIRMED` = self-disclosed, `LIKELY` = Spotify review). Both tiers skip; only
+`CONFIRMED` is banned when artist-ban is on. The badge labels the artist's
+photorealistic AI identity, not the music itself.
+
 The same heuristic scorer runs on Spotify for unlisted artists: features come
 from the player's internal `pathfinder` GraphQL `queryArtistOverview` (followers,
 monthly listeners, full discography with release years) — the public
@@ -45,17 +59,36 @@ real 0.6–2.6) and is not scored — same finding as YT's plays-to-subscribers.
 
 ## Blocklist
 
-8500+ artists compiled from five community sources
-([soul-over-ai](https://github.com/xoundbyte/soul-over-ai) — YT + Spotify IDs +
-disclosure, [surasshu's Blocktube list](https://surasshu.com/blocklist-for-ai-music-on-youtube/),
-[CevvalYoutubeAIBlocklist](https://github.com/cevvalkoala/CevvalYoutubeAIBlocklist),
-[spotify-ai-blocker](https://github.com/CennoxX/spotify-ai-blocker) — names +
-Spotify IDs, [eye-wave/spotify-ai-blocklist](https://github.com/eye-wave/spotify-ai-blocklist) —
-Spotify IDs), with per-entry confidence (`confirmed` = curated lists, id-
-anchored; `community` = crowd entries promoted by the backend) and whichever
-of `channelId` / `spotifyId` / `name` each source provides. Rebuild with:
+~108,500 artists (107,100 YouTube channel ids, 12,400 Spotify ids) compiled
+from the sources in `sources/` (see Credits). Each entry has a confidence tier:
+
+- `confirmed`: curated lists, id-anchored.
+- `heuristic`: machine-scored lists (mankidev crawler, zoundhub rating 5). The
+  extension matches them by id only, never by name, and never bans them.
+- `community`: crowd entries promoted by the backend.
+
+Local corrections live in `sources/overrides.json`: `drop` removes ids that
+belong to another, real artist; `rename` fixes stale names before the
+name-keyed enrichment runs. Entries that zoundhub rates 1 (weakest AI signals)
+are dropped, except the ones soul-over-ai lists (curated by hand with both ids).
+
+The build writes two files:
+
+- `extension/data/blocklist.json`: the full list, which the backend loads as
+  its seed (`SEED_URL`). CI keeps it out of the packages and the lint.
+- `extension/data/blocklist-bundle.json`: the packaged seed, without the
+  AiSList-only entries. addons-linter rejects files over 5 MB, so AiSList
+  reaches users only through the backend sync (at install, then every 6 hours).
+
+The synced list exceeds the 10 MB `storage.local` quota, so the manifest
+requests `unlimitedStorage` (no extra install warning in Chrome or Firefox).
+
+Refresh: download each source into `sources/`, keep the previous
+`extension/data/blocklist.json` as a baseline, then:
 
 ```sh
+node tools/build-blocklist.mjs
+node tools/resolve-new.mjs --baseline <old.json> --skip-spotify   # YT side; Spotify's embed token 429s in bulk
 node tools/build-blocklist.mjs
 ```
 
@@ -79,6 +112,10 @@ maintain these community lists — thank you for the hard work:
 - [cevvalkoala](https://github.com/cevvalkoala) — [CevvalYoutubeAIBlocklist](https://github.com/cevvalkoala/CevvalYoutubeAIBlocklist)
 - [CennoxX](https://github.com/CennoxX) — [spotify-ai-blocker](https://github.com/CennoxX/spotify-ai-blocker) (MIT)
 - [eye-wave](https://github.com/eye-wave) — [spotify-ai-blocklist](https://github.com/eye-wave/spotify-ai-blocklist)
+- [loved.music](https://loved.music) — [loved-music-ai-artists](https://github.com/gounetmusic/loved-music-ai-artists) (CC BY 4.0)
+- [mankidev](https://github.com/mankidev) — [aimusic-blocklist](https://github.com/mankidev/aimusic-blocklist) (MIT)
+- [zoundhub](https://zoundhub.com) — artist ratings (`data/artists-all.json`)
+- [Override92](https://github.com/Override92) — [AiSList](https://github.com/Override92/AiSList) (CC BY-NC 4.0)
 
 ## Development
 
@@ -150,23 +187,26 @@ evaluation.
 The test profiles live in `.chrome-profile/` and `.firefox-profile/`
 (gitignored, keep logins).
 
-## Verified selectors (2026-07)
+## Verified selectors (2026-12)
 
 **music.youtube.com**
 
 | What | Selector |
 |---|---|
-| artist links | `ytmusic-player-bar .byline a[href^="channel/"]` |
-| dislike | `ytmusic-player-bar #button-shape-dislike button` |
-| like state | `ytmusic-like-button-renderer[like-status]` → `INDIFFERENT\|LIKE\|DISLIKE` |
-| next | `ytmusic-player-bar .next-button button` |
+| title / byline | `ytmusic-miniplayer .ytmusicTrackInfoTitle` / `.ytmusicTrackInfoByline` (names only) |
+| video id | `#movie_player a.ytp-title-link[href*="v="]` |
+| artist channel ids | InnerTube `next` (`WEB_REMIX`) → `playlistPanelVideoRenderer.longBylineText.runs[].navigationEndpoint.browseEndpoint.browseId` |
+| AI disclosure | InnerTube `next` (`WEB`) → `howThisWasMadeSectionViewModel` linking `support.google.com/youtube/answer/15447836` |
+| like / dislike | `ytmusic-miniplayer like-button-view-model button` / `dislike-button-view-model button`, state in `aria-pressed` |
+| next | `ytmusic-miniplayer .ytmusicPlayerControlsNextButton button` |
 
 **open.spotify.com**
 
 | What | Selector |
 |---|---|
-| now-playing widget | `[data-testid=now-playing-widget]` |
-| artist links | `[data-testid=now-playing-widget] a[href*="/artist/"]` (locale-prefixed, e.g. `/intl-it/artist/<id>`) |
+| now-playing widget | `[data-testid=now-playing-widget-v2]` (older UI: `[data-testid=now-playing-widget]`) |
+| artist links | `<widget> a[href*="/artist/"]` (locale-prefixed, e.g. `/intl-it/artist/<id>`) |
+| AI Persona badge | `queryArtistOverview` → `artistUnion.onPlatformReputationTrait.verification.aiPersona` |
 | skip | `[data-testid=control-button-skip-forward]` |
 | ban API | `POST spclient.wg.spotify.com/collection/v2/write` · body `{username, set:"artistban", items:[{uri:"spotify:artist:<id>"}]}` |
 
