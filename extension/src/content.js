@@ -53,6 +53,7 @@ let state = {
   verdictCache: {},
   inflight: new Set(),
   resolved: new Map(), // videoId -> { title, artists } from `next`
+  labels: new Map(), // videoId -> boolean: YouTube "made with AI" disclosure
   lastTrackKey: null,
 };
 
@@ -111,6 +112,19 @@ function getCurrentTrack() {
   // id is not a leftover of the previous track.
   const idConfirmed = !!r && sameTitle(r.title, t.title);
   return { ...t, idConfirmed, artists: idConfirmed ? r.artists : parseBylineArtists(t.bylineText) };
+}
+
+async function platformLabel(videoId) {
+  if (state.labels.has(videoId)) return state.labels.get(videoId);
+  try {
+    const hit = await ammit.genAiLabel(videoId);
+    state.labels.set(videoId, hit);
+    if (state.labels.size > 500) state.labels.delete(state.labels.keys().next().value);
+    return hit;
+  } catch (e) {
+    console.warn(TAG, 'label lookup failed for', videoId, String(e));
+    return false; // fail-open: no label read means no action
+  }
 }
 
 async function resolveArtists(videoId) {
@@ -271,11 +285,19 @@ async function onPossibleTrackChange() {
       return;
     }
 
-    // Unknown artists → heuristic scorer (async; nuke() re-verifies the track).
+    // Unknown artists → platform label first, then the heuristic scorer
+    // (async; nuke() re-verifies the track). The label is YouTube's own
+    // disclosure on this track, so it acts like the blocklist; only the
+    // user's whitelist overrules it.
     // Every channel-linked artist is evaluated first, THEN AI verdicts act:
     // with the whole collab scored, clearlyHuman() can overrule a partner's AI
     // verdict no matter which artist happened to be evaluated first.
     (async () => {
+      if (t2.idConfirmed && !t2.artists.some(isWhitelisted) && await platformLabel(t2.videoId)) {
+        console.log(TAG, 'PLATFORM label (made with AI):', t2.title, '→', state.actionFull ? 'dislike + skip' : 'skip');
+        nuke(t2.artists[0]?.name ?? t2.title, key);
+        return;
+      }
       const verdicts = [];
       for (const a of t2.artists) {
         if (!a.channelId || isWhitelisted(a)) continue;

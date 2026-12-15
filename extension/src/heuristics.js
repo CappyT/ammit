@@ -11,7 +11,7 @@ var ammit = (() => {
     return m?.[1];
   }
 
-  async function innertube(path, body) {
+  async function innertube(path, body, client) {
     const key = cfg('INNERTUBE_API_KEY');
     const ver = cfg('INNERTUBE_CLIENT_VERSION') ?? '1.20260101.01.00';
     const res = await fetch(`/youtubei/v1/${path}?key=${key}`, {
@@ -20,7 +20,7 @@ var ammit = (() => {
       signal: AbortSignal.timeout(8000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        context: { client: { clientName: 'WEB_REMIX', clientVersion: ver, hl: 'en' } },
+        context: { client: client ?? { clientName: 'WEB_REMIX', clientVersion: ver, hl: 'en' } },
         ...body,
       }),
     });
@@ -54,6 +54,27 @@ var ammit = (() => {
       if (cut !== -1) break;
     }
     return { title: r.title?.runs?.map((x) => x.text).join('') ?? null, artists };
+  }
+
+  // YouTube's own "altered or synthetic content" disclosure (creator- or
+  // YouTube-applied), shown as "How this was made: Made with AI". Only the WEB
+  // client's `next` carries it (WEB_REMIX and `player` omit it). The section
+  // also exists for C2PA "captured with a camera", and its text is localized,
+  // so the help-article link is the discriminator. Hardcoded WEB version:
+  // innertube accepts versions back to at least 2024 (measured 2026-12).
+  const GENAI_DISCLOSURE = /support\.google\.com\/youtube\/answer\/15447836\b/;
+  async function genAiLabel(videoId) {
+    const j = await innertube('next', { videoId }, { clientName: 'WEB', clientVersion: '2.20261214.00.00', hl: 'en' });
+    let found = false;
+    (function walk(o) {
+      if (found || !o || typeof o !== 'object') return;
+      if (o.howThisWasMadeSectionViewModel) {
+        found = GENAI_DISCLOSURE.test(JSON.stringify(o.howThisWasMadeSectionViewModel));
+        if (found) return;
+      }
+      for (const v of Object.values(o)) walk(v);
+    })(j);
+    return found;
   }
 
   function parseCount(txt) {
@@ -239,5 +260,5 @@ var ammit = (() => {
     return { score, verdict, reasons };
   }
 
-  return { extractFeatures, scoreFeatures, verdictFor, DEFAULT_AI_THRESHOLD, FEATURES_VERSION, searchArtist, parseCount, trackArtists };
+  return { extractFeatures, scoreFeatures, verdictFor, DEFAULT_AI_THRESHOLD, FEATURES_VERSION, searchArtist, parseCount, trackArtists, genAiLabel };
 })();
