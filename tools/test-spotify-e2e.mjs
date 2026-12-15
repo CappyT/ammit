@@ -33,7 +33,7 @@ try {
 for (let i = 0; i < 8; i++) {
   await page.waitForTimeout(2000);
   const info = await page.evaluate(() => {
-    const w = document.querySelector('[data-testid=now-playing-widget]');
+    const w = document.querySelector('[data-testid=now-playing-widget], [data-testid=now-playing-widget-v2]');
     const link = w?.querySelector('a[href*="/artist/"]');
     return {
       artist: link?.textContent?.trim(),

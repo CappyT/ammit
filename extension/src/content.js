@@ -3,19 +3,20 @@
 // the blocklist (or the heuristic scorer says AI), dislikes the track and
 // skips to the next one.
 //
-// Selectors verified live on music.youtube.com (2026-07, player bar DOM):
-// - artist links:   .byline a[href^="channel/"]  (multiple for collabs)
-// - dislike:        #button-shape-dislike button
-// - like state:     ytmusic-like-button-renderer[like-status] = INDIFFERENT|LIKE|DISLIKE
-// - next:           .next-button button
-// aria-labels are localized — never match on them.
+// Selectors verified live on music.youtube.com (2026-12, ytmusic-miniplayer DOM):
+// - title / byline: .ytmusicTrackInfoTitle / .ytmusicTrackInfoByline (names only:
+//                   byline anchors are href-less buttons, so channel ids come
+//                   from the `next` endpoint, see ammit.trackArtists)
+// - video id:       #movie_player a.ytp-title-link[href*="v="]
+// - like/dislike:   like-button-view-model / dislike-button-view-model button[aria-pressed]
+// - next:           .ytmusicPlayerControlsNextButton button
+// aria-labels and titles are localized — never match on them.
 //
-// The player bar has no readable track identity (videoId lives in Polymer
-// props, main world only), so every action is transactional on DOM reads:
-// act only on a track observed stable across two reads, and re-verify the
-// track right before clicking dislike and again before skipping. Otherwise a
-// mid-transition read (or an async verdict landing after a natural track
-// change) would dislike the wrong, innocent song.
+// Every action is transactional on DOM reads: act only on a track observed
+// stable across two reads, and re-verify the track right before clicking
+// dislike and again before skipping. Otherwise a mid-transition read (or an
+// async verdict landing after a natural track change) would dislike the
+// wrong, innocent song.
 
 // Probed by the background's reviveTabs() sweep: set = this isolated world is
 // alive, don't reinject. A stale world (extension reloaded) is a different,
@@ -31,13 +32,15 @@ const STABILITY_MS = 250; // two identical reads this far apart = not mid-transi
 const SKIP_DELAY_MS = 400; // let the dislike request fire before navigating away
 
 const SEL = {
-  playerBar: 'ytmusic-player-bar',
-  title: 'ytmusic-player-bar .title',
-  byline: 'ytmusic-player-bar .byline',
-  likeRenderer: 'ytmusic-player-bar ytmusic-like-button-renderer',
-  dislike: 'ytmusic-player-bar #button-shape-dislike button',
-  next: 'ytmusic-player-bar .next-button button',
+  playerBar: 'ytmusic-miniplayer',
+  title: 'ytmusic-miniplayer .ytmusicTrackInfoTitle',
+  byline: 'ytmusic-miniplayer .ytmusicTrackInfoByline',
+  titleLink: '#movie_player a.ytp-title-link',
+  like: 'ytmusic-miniplayer like-button-view-model button',
+  dislike: 'ytmusic-miniplayer dislike-button-view-model button',
+  next: 'ytmusic-miniplayer .ytmusicPlayerControlsNextButton button',
 };
+const pressed = (sel) => document.querySelector(sel)?.getAttribute('aria-pressed') === 'true';
 
 let state = {
   enabled: true,
@@ -49,12 +52,21 @@ let state = {
   byName: new Map(),
   verdictCache: {},
   inflight: new Set(),
+  resolved: new Map(), // videoId -> { title, artists } from `next`
   lastTrackKey: null,
 };
 
 const norm = (s) => (s || '').trim().toLowerCase();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const trackKey = (t) => `${t.artists.map((a) => a.channelId ?? a.name).join(',')}::${t.title}`;
+// Identity from DOM reads only: resolved artists arrive asynchronously and
+// must not change the key of a track already under evaluation.
+const trackKey = (t) => `${t.videoId}::${t.title}::${t.bylineText}`;
+// `next` runs in English, the DOM in the UI language: a featured-artist
+// suffix differs ("(feat. X)" vs "(con X)"), so bracketed suffixes are dropped.
+const sameTitle = (a, b) => {
+  const n = (s) => (s ?? '').replace(/\s*[([].*$/, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  return n(a) !== '' && n(a) === n(b);
+};
 
 function buildIndex(blocklist, userBlocklist) {
   state.byChannelId = new Map();
@@ -66,40 +78,50 @@ function buildIndex(blocklist, userBlocklist) {
   console.log(TAG, 'index built:', state.byChannelId.size, 'channel ids,', state.byName.size, 'names');
 }
 
-// The byline is "artists • album • year". Credited artists appear as channel
-// anchors OR as plain text (labels and artists without a channel page get no
-// link). Walk child nodes in byline order so unlinked names survive —
-// anchor-only extraction dropped them, leaving e.g. only the featured artist
-// of a collab to be classified. Stop at the first "•": album/year follow.
-function parseBylineArtists(byline) {
-  const artists = [];
-  const pushNames = (text) => {
-    for (const part of text.split(/[,&•]|\s(?:feat\.?|ft\.?|featuring)\s/i)) {
-      const name = part.trim();
-      if (name) artists.push({ name, channelId: null });
-    }
-  };
-  for (const node of byline.childNodes) {
-    if (node.nodeType === Node.ELEMENT_NODE && node.matches('a[href^="channel/"]')) {
-      artists.push({
-        name: node.textContent.trim(),
-        channelId: node.getAttribute('href').match(/channel\/(UC[\w-]+)/)?.[1] ?? null,
-      });
-      continue;
-    }
-    const text = node.textContent ?? '';
-    const cut = text.indexOf('•');
-    pushNames(cut === -1 ? text : text.slice(0, cut));
-    if (cut !== -1) break;
-  }
-  return artists;
+// The byline is "artists • album • year": names only, stop at the first "•".
+// Fallback for when `next` gives nothing usable — name matching still works.
+function parseBylineArtists(text) {
+  const cut = text.indexOf('•');
+  return (cut === -1 ? text : text.slice(0, cut))
+    .split(/[,&]|\s(?:feat\.?|ft\.?|featuring)\s/i)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((name) => ({ name, channelId: null }));
 }
 
-function getCurrentTrack() {
-  const title = document.querySelector(SEL.title)?.textContent?.trim();
+function readTrack() {
+  const titleEl = document.querySelector(SEL.title);
+  const title = (titleEl?.getAttribute('title') || titleEl?.textContent || '').trim();
   if (!title) return null;
-  const byline = document.querySelector(SEL.byline);
-  return { title, artists: byline ? parseBylineArtists(byline) : [] };
+  const bylineText = (document.querySelector(SEL.byline)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const href = document.querySelector(SEL.titleLink)?.href;
+  const videoId = (href && new URL(href).searchParams.get('v')) || new URL(location.href).searchParams.get('v');
+  return { videoId, title, bylineText };
+}
+
+// Resolved artists are used only while `next`'s title matches the DOM title:
+// the title link can lag a track change, and a stale video id must never lend
+// the previous track's artists to the new one.
+function getCurrentTrack() {
+  const t = readTrack();
+  if (!t) return null;
+  const r = t.videoId ? state.resolved.get(t.videoId) : null;
+  // idConfirmed: `next` for this video id returned the title on screen, so the
+  // id is not a leftover of the previous track.
+  const idConfirmed = !!r && sameTitle(r.title, t.title);
+  return { ...t, idConfirmed, artists: idConfirmed ? r.artists : parseBylineArtists(t.bylineText) };
+}
+
+async function resolveArtists(videoId) {
+  if (!videoId || state.resolved.has(videoId)) return;
+  try {
+    const r = await ammit.trackArtists(videoId);
+    if (!r?.artists.length) return;
+    state.resolved.set(videoId, r);
+    if (state.resolved.size > 200) state.resolved.delete(state.resolved.keys().next().value);
+  } catch (e) {
+    console.warn(TAG, 'next lookup failed for', videoId, String(e));
+  }
 }
 
 function isWhitelisted({ name, channelId }) {
@@ -144,8 +166,7 @@ function verdict(track) {
 }
 
 function clickDislike() {
-  const renderer = document.querySelector(SEL.likeRenderer);
-  if (renderer?.getAttribute('like-status') === 'DISLIKE') return true; // already disliked
+  if (pressed(SEL.dislike)) return true; // already disliked
   const btn = document.querySelector(SEL.dislike);
   if (!btn) {
     console.warn(TAG, 'dislike button not found');
@@ -198,7 +219,7 @@ function nuke(artistName, expectedKey) {
   }
   // The user's explicit LIKE on this track outranks any verdict — never
   // dislike/skip a liked track (a stale verdict once disliked a liked OST song).
-  if (document.querySelector(SEL.likeRenderer)?.getAttribute('like-status') === 'LIKE') {
+  if (pressed(SEL.like)) {
     console.log(TAG, 'nuke vetoed — track is liked by the user');
     return;
   }
@@ -232,12 +253,13 @@ async function onPossibleTrackChange() {
     // Require a second identical read: mid-transition the title and byline
     // update at different times and a mixed read blames the wrong artist.
     await sleep(STABILITY_MS);
+    if (trackKey(readTrack() ?? {}) !== key) return; // unstable — the next mutation retries
+    await resolveArtists(t1.videoId);
     const t2 = getCurrentTrack();
-    if (!t2 || trackKey(t2) !== key) return; // unstable — the next mutation retries
+    if (!t2 || trackKey(t2) !== key) return; // changed during the lookup
     state.lastTrackKey = key;
 
-    const likeStatus = document.querySelector(SEL.likeRenderer)?.getAttribute('like-status');
-    console.log(TAG, 'now playing:', JSON.stringify(t2), 'like-status:', likeStatus);
+    console.log(TAG, 'now playing:', JSON.stringify(t2), 'liked:', pressed(SEL.like));
 
     const v = verdict(t2);
     if (v.clearedBy) console.log(TAG, 'track cleared — human collaborator:', v.clearedBy.name);
@@ -467,7 +489,7 @@ function main() {
       const bar = document.querySelector(SEL.playerBar);
       if (!bar) return;
       clearInterval(waitForBar);
-      observer.observe(bar, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['like-status'] });
+      observer.observe(bar, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed', 'title'] });
       console.log(TAG, 'player bar observer attached');
       onPossibleTrackChange();
       refreshWidget();

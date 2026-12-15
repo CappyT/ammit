@@ -4,9 +4,9 @@
 // so Spotify's own engine stops serving them. Free accounts have limited skips,
 // but the ban is the durable mechanism.
 //
-// Selectors verified live on open.spotify.com (2026-07):
-// - now playing:  [data-testid=now-playing-widget]
-// - artist link:  [data-testid=now-playing-widget] a[href*="/artist/"]  (locale prefix, e.g. /intl-it/artist/<id>)
+// Selectors verified live on open.spotify.com (2026-12):
+// - now playing:  [data-testid=now-playing-widget-v2] (2026-07 UI: now-playing-widget)
+// - artist link:  <widget> a[href*="/artist/"]  (locale prefix, e.g. /intl-it/artist/<id>)
 // - skip:         [data-testid=control-button-skip-forward]
 
 // Probed by the background's reviveTabs() sweep: set = this isolated world is
@@ -21,14 +21,18 @@ if (typeof browser !== 'undefined') globalThis.chrome = browser;
 const TAG = '[ammit/spotify]';
 const NS = 'ammit-spotify';
 
+// Both widget generations: Spotify rolls UI variants out gradually.
+const WIDGET = ['[data-testid=now-playing-widget]', '[data-testid=now-playing-widget-v2]'];
+const inWidget = (sel) => WIDGET.map((w) => `${w} ${sel}`).join(', ');
 const SEL = {
-  widget: '[data-testid=now-playing-widget]',
-  artistLink: '[data-testid=now-playing-widget] a[href*="/artist/"]',
-  coverLink: '[data-testid=now-playing-widget] [data-testid=CoverSlotCollapsed__container] a',
+  widget: WIDGET.join(', '),
+  artistLink: inWidget('a[href*="/artist/"]'),
+  // v1 only: the v2 cover is a button without a track link (key falls back to album + title)
+  coverLink: inWidget('[data-testid=CoverSlotCollapsed__container] a'),
   skip: '[data-testid=control-button-skip-forward]',
   // "Add to Liked Songs" toggle: the only aria-checked button in the widget
   // (no data-testid; aria-label is localized — never match on it).
-  saved: '[data-testid=now-playing-widget] button[aria-checked]',
+  saved: inWidget('button[aria-checked]'),
 };
 
 let state = {

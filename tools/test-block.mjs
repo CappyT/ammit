@@ -28,9 +28,10 @@ if (await headerPlay.count()) {
 for (let i = 0; i < 8; i++) {
   await page.waitForTimeout(2000);
   const info = await page.evaluate(() => ({
-    title: document.querySelector('ytmusic-player-bar .title')?.textContent?.trim(),
-    artist: document.querySelector('ytmusic-player-bar .byline a[href^="channel/"]')?.textContent?.trim(),
-    likeStatus: document.querySelector('ytmusic-player-bar ytmusic-like-button-renderer')?.getAttribute('like-status'),
+    title: document.querySelector('ytmusic-miniplayer .ytmusicTrackInfoTitle')?.getAttribute('title'),
+    artist: document.querySelector('ytmusic-miniplayer .ytmusicTrackInfoByline')?.textContent?.split('•')[0].trim(),
+    likeStatus: document.querySelector('ytmusic-miniplayer like-button-view-model button[aria-pressed="true"]') ? 'LIKE'
+      : document.querySelector('ytmusic-miniplayer dislike-button-view-model button[aria-pressed="true"]') ? 'DISLIKE' : 'INDIFFERENT',
     paused: document.querySelector('video')?.paused,
   }));
   console.log(`t+${(i + 1) * 2}s:`, JSON.stringify(info));

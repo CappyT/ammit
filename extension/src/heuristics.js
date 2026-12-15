@@ -16,6 +16,8 @@ var ammit = (() => {
     const ver = cfg('INNERTUBE_CLIENT_VERSION') ?? '1.20260101.01.00';
     const res = await fetch(`/youtubei/v1/${path}?key=${key}`, {
       method: 'POST',
+      // content.js awaits `next` while it holds its track-change lock
+      signal: AbortSignal.timeout(8000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         context: { client: { clientName: 'WEB_REMIX', clientVersion: ver, hl: 'en' } },
@@ -24,6 +26,34 @@ var ammit = (() => {
     });
     if (!res.ok) throw new Error(`innertube ${path} ${res.status}`);
     return res.json();
+  }
+
+  // Credited artists of one track via `next`: the player DOM no longer exposes
+  // channel links (byline anchors are href-less buttons). Linked runs carry the
+  // channel id; plain-text runs are unlinked names. Byline order, stop at "•".
+  async function trackArtists(videoId) {
+    const j = await innertube('next', { videoId, isAudioOnly: true });
+    let r = null;
+    (function walk(o) {
+      if (r || !o || typeof o !== 'object') return;
+      if (o.playlistPanelVideoRenderer?.videoId === videoId) { r = o.playlistPanelVideoRenderer; return; }
+      for (const v of Object.values(o)) walk(v);
+    })(j);
+    if (!r) return null;
+    const artists = [];
+    for (const run of r.longBylineText?.runs ?? []) {
+      const id = run.navigationEndpoint?.browseEndpoint?.browseId;
+      const cut = run.text.indexOf('•');
+      if (id?.startsWith('UC') && cut === -1) {
+        artists.push({ name: run.text.trim(), channelId: id });
+        continue;
+      }
+      for (const part of (cut === -1 ? run.text : run.text.slice(0, cut)).split(/[,&]|\s(?:feat\.?|ft\.?|featuring)\s/i)) {
+        if (part.trim()) artists.push({ name: part.trim(), channelId: null });
+      }
+      if (cut !== -1) break;
+    }
+    return { title: r.title?.runs?.map((x) => x.text).join('') ?? null, artists };
   }
 
   function parseCount(txt) {
@@ -209,5 +239,5 @@ var ammit = (() => {
     return { score, verdict, reasons };
   }
 
-  return { extractFeatures, scoreFeatures, verdictFor, DEFAULT_AI_THRESHOLD, FEATURES_VERSION, searchArtist, parseCount };
+  return { extractFeatures, scoreFeatures, verdictFor, DEFAULT_AI_THRESHOLD, FEATURES_VERSION, searchArtist, parseCount, trackArtists };
 })();

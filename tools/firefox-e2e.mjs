@@ -99,9 +99,10 @@ console.log(clicked ? `clicked play (${clicked})` : 'no play button found');
 for (let i = 0; i < 10; i++) {
   await sleep(2000);
   const info = await exec(`return {
-    title: document.querySelector('ytmusic-player-bar .title')?.textContent?.trim(),
-    artist: document.querySelector('ytmusic-player-bar .byline a[href^="channel/"]')?.textContent?.trim(),
-    likeStatus: document.querySelector('ytmusic-player-bar ytmusic-like-button-renderer')?.getAttribute('like-status'),
+    title: document.querySelector('ytmusic-miniplayer .ytmusicTrackInfoTitle')?.getAttribute('title'),
+    artist: document.querySelector('ytmusic-miniplayer .ytmusicTrackInfoByline')?.textContent?.split('•')[0].trim(),
+    likeStatus: document.querySelector('ytmusic-miniplayer like-button-view-model button[aria-pressed="true"]') ? 'LIKE'
+      : document.querySelector('ytmusic-miniplayer dislike-button-view-model button[aria-pressed="true"]') ? 'DISLIKE' : 'INDIFFERENT',
     paused: document.querySelector('video')?.paused,
     widgetShown: document.getElementById('ammit-widget')?.style.display,
   }`);

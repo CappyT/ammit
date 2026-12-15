@@ -7,12 +7,15 @@ import { chromium } from 'playwright-core';
 const AI_ARTIST = 'UCztTAdXjMiUzypSNQJrsb9Q'; // Soul Blues Icons (unlisted, heuristic-caught)
 const REAL_ARTIST = 'UChf_r1xObvlYS_ezGw_POQw'; // Verdena
 
+const EXT_ID = process.env.AMMIT_EXT_ID; // printed by tools/load-extension.mjs
+if (!EXT_ID) { console.error('set AMMIT_EXT_ID to the id printed by tools/load-extension.mjs'); process.exit(1); }
+
 const browser = await chromium.connectOverCDP('http://localhost:9222');
 const ctx = browser.contexts()[0];
 
 // Clear verdict + MB caches via an extension page so the verdict is slow.
 const popup = await ctx.newPage();
-await popup.goto('chrome-extension://mencheefijnkgchbolphcngpkbphooom/popup.html');
+await popup.goto(`chrome-extension://${EXT_ID}/popup.html`);
 await popup.evaluate("chrome.storage.local.remove(['verdictCache','mbCache'])");
 await popup.close();
 
@@ -36,9 +39,10 @@ await play(REAL_ARTIST);
 for (let i = 0; i < 5; i++) {
   await page.waitForTimeout(2000);
   const info = await page.evaluate(() => ({
-    title: document.querySelector('ytmusic-player-bar .title')?.textContent?.trim(),
-    artist: document.querySelector('ytmusic-player-bar .byline a[href^="channel/"]')?.textContent?.trim(),
-    likeStatus: document.querySelector('ytmusic-player-bar ytmusic-like-button-renderer')?.getAttribute('like-status'),
+    title: document.querySelector('ytmusic-miniplayer .ytmusicTrackInfoTitle')?.getAttribute('title'),
+    artist: document.querySelector('ytmusic-miniplayer .ytmusicTrackInfoByline')?.textContent?.split('•')[0].trim(),
+    likeStatus: document.querySelector('ytmusic-miniplayer like-button-view-model button[aria-pressed="true"]') ? 'LIKE'
+      : document.querySelector('ytmusic-miniplayer dislike-button-view-model button[aria-pressed="true"]') ? 'DISLIKE' : 'INDIFFERENT',
     paused: document.querySelector('video')?.paused,
   }));
   console.log(`t+${(i + 1) * 2}s:`, JSON.stringify(info));

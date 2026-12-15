@@ -9,7 +9,7 @@ if (!page) { console.error('no spotify tab'); process.exit(2); }
 
 // Make sure something is playing.
 const nowArtist = () => page.evaluate(() =>
-  document.querySelector('[data-testid=now-playing-widget] a[href*="/artist/"]')?.textContent?.trim() ?? null);
+  document.querySelector('[data-testid^=now-playing-widget] a[href*="/artist/"]')?.textContent?.trim() ?? null);
 let playing = await nowArtist();
 if (!playing) {
   await page.goto('https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb', { waitUntil: 'domcontentloaded' });

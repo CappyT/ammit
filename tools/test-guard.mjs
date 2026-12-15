@@ -36,14 +36,14 @@ console.log('content-script world found:', csContext.id, csContext.name);
 const evalCS = async (expression) =>
   (await session.send('Runtime.evaluate', { expression, contextId: csContext.id, returnByValue: true, awaitPromise: true })).result.value;
 
-const before = await evalCS('JSON.stringify({t: getCurrentTrack(), like: document.querySelector(SEL.likeRenderer)?.getAttribute("like-status")})');
+const before = await evalCS('JSON.stringify({t: getCurrentTrack(), like: pressed(SEL.like) ? "LIKE" : pressed(SEL.dislike) ? "DISLIKE" : "INDIFFERENT"})');
 console.log('before:', before);
 
 // The reported bug: verdict for a PREVIOUS (AI) track lands now.
 await evalCS('nuke("TEST-STALE-VERDICT", "UCztTAdXjMiUzypSNQJrsb9Q::You\'re Perfect")');
 await page.waitForTimeout(1200); // longer than SKIP_DELAY_MS
 
-const after = await evalCS('JSON.stringify({t: getCurrentTrack(), like: document.querySelector(SEL.likeRenderer)?.getAttribute("like-status")})');
+const after = await evalCS('JSON.stringify({t: getCurrentTrack(), like: pressed(SEL.like) ? "LIKE" : pressed(SEL.dislike) ? "DISLIKE" : "INDIFFERENT"})');
 console.log('after: ', after);
 
 const a = JSON.parse(after);
